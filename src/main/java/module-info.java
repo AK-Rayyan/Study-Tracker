@@ -1,6 +1,7 @@
 module org.example.studytracker {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
 
     opens org.example.studytracker to javafx.fxml;
