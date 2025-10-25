@@ -4,20 +4,23 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import org.example.studytracker.Controllers.LoginController;
 import org.example.studytracker.Database.Database;
+import org.example.studytracker.Panes.Login;
 
 import java.io.IOException;
 
 public class HelloApplication extends Application {
 
-    private static Pane pane = new Pane();
+    private Login login = new Login();
+    private LoginController loginController = new LoginController(login);
 
     @Override
     public void start(Stage stage) throws IOException {
 
 
         Database.getInstance();
-        Scene scene = new Scene(pane, 1024, 768);
+        Scene scene = new Scene(login, 1024, 768);
         stage.setTitle("Lobby");
         stage.setScene(scene);
         stage.show();
