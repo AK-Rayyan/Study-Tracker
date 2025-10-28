@@ -6,14 +6,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
-import javafx.scene.text.Text;
-import javafx.scene.text.TextAlignment;
-import org.w3c.dom.ls.LSOutput;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.text.*;
 
 /**
  * Log-in page
@@ -30,10 +25,12 @@ public class Login extends VBox {
     public Login() {
 
 
+        this.setBackground(Background.fill(Color.BLACK));
 
         //App Title
         Text title = new Text("Study Tracker");
         title.setFont(Font.font("Arial", FontWeight.BOLD, 60));
+        title.setFill(Color.WHITE);
         title.setTextAlignment(TextAlignment.CENTER);
         //Hbox to contain title
         HBox titleBox = new HBox(title);
@@ -44,6 +41,7 @@ public class Login extends VBox {
         //Login TextField & Label
         usernameField.setPromptText("Enter Username Here");
         Label usernameLabel = new Label("Username  ");
+        usernameLabel.setTextFill(Color.WHITE);
         usernameLabel.setFont(Font.font("Arial", FontWeight.BOLD, 30));
         //Login Hbox
         HBox loginBox = new HBox(usernameLabel, usernameField);
@@ -53,6 +51,7 @@ public class Login extends VBox {
         //Password TextField & Label
         passwordField.setPromptText("Enter Password Here");
         Label passwordLabel = new Label("Password  ");
+        passwordLabel.setTextFill(Color.WHITE);
         passwordLabel.setFont(Font.font("Arial", FontWeight.BOLD, 30));
         HBox passwordBox = new HBox(passwordLabel, passwordField);
         passwordBox.setAlignment(Pos.CENTER);
@@ -60,9 +59,26 @@ public class Login extends VBox {
         //Login button
         loginButton.setFont(Font.font("Arial", FontWeight.BOLD, 15));
 
+        //Sign Up TextFlow
+        Text signUpText = new Text("Don't have an account yet?");
+        Text signUpText2 = new Text(" Click here to Sign Up!");
+        signUpText.setFont(Font.font("Arial", FontWeight.BOLD, 15));
+        signUpText2.setFont(Font.font("Arial", FontWeight.BOLD, 15));
+        signUpText.setFill(Color.WHITE);
+        signUpText2.setFill(Color.BLUE);
+        TextFlow signUpTf = new TextFlow(signUpText, signUpText2);
+        signUpTf.setTextAlignment(TextAlignment.CENTER);
+        signUpTf.setOnMouseEntered(event -> {
+            signUpText2.setUnderline(true);
+        });
+        signUpTf.setOnMouseExited(event -> {
+            signUpText2.setUnderline(false);
+        });
+//TODO       signupTf.setOnMouseClicked(e-> handleSignUp());
 
 
-        VBox credBox = new VBox(loginBox,passwordBox,loginButton);
+
+        VBox credBox = new VBox(loginBox,passwordBox,loginButton, signUpTf);
         credBox.setAlignment(Pos.CENTER);
         credBox.setSpacing(10);
 
