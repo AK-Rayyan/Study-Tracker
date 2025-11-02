@@ -1,10 +1,108 @@
 package org.example.studytracker.Panes;
 
-import javafx.scene.layout.StackPane;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 
-public class SignUpPane extends StackPane {
+import java.util.ArrayList;
+
+public class SignUpPane extends BorderPane {
+
+    private static GridPane pane = new GridPane();
+    private static ArrayList<TextField> fields = new ArrayList<>();
+
+    private static Label userLabel = new Label("Username: ");
+    private static TextField username = new TextField();
+
+    private static Label emailLabel = new Label("Email: ");
+    private static TextField email = new TextField();
+
+    private static Label passLabel = new Label("Password: ");
+    private static TextField password = new TextField();
+
+    private static Label confirmPassLabel = new Label("Confirm Password: ");
+    private static TextField confirmPass = new TextField();
+
+    private static Label errorLabel = new Label("");
+
+    private static Button create = new Button("Sign Up");
+
+    static {
+        username.setMaxWidth(150);
+        email.setMaxWidth(150);
+        password.setMaxWidth(150);
+        confirmPass.setMaxWidth(150);
+
+        fields.add(username);
+        fields.add(email);
+        fields.add(password);
+        fields.add(confirmPass);
+
+        errorLabel.setFont(Font.font("Arial",10));
+        errorLabel.setTextFill(Color.RED);
+        errorLabel.setAlignment(Pos.CENTER);
+
+        pane.setPadding(new Insets(5));
+        pane.setHgap(10);
+        pane.setVgap(10);
+        pane.setAlignment(Pos.CENTER);
+
+        ColumnConstraints col1 = new ColumnConstraints();
+        ColumnConstraints col2 = new ColumnConstraints();
+        col1.setPercentWidth(30);
+        col2.setPercentWidth(70);
+
+        pane.getColumnConstraints().addAll(col1, col2);
+
+        pane.add(userLabel, 0, 0);
+        pane.add(username, 1, 0);
+
+        pane.add(emailLabel, 0, 1);
+        pane.add(email, 1, 1);
+
+        pane.add(passLabel, 0, 2);
+        pane.add(password, 1, 2);
+
+        pane.add(confirmPassLabel, 0, 3);
+        pane.add(confirmPass, 1, 3);
+
+        pane.add(create, 1, 4);
+        pane.add(errorLabel, 1, 5);
+
+        pane.setMaxSize(400, 350);
+    }
+
 
     public SignUpPane() {
 
+        setCenter(pane);
+
+        create.setOnAction(e -> {
+
+            for(TextField field : fields) {
+                if (field.getText().isEmpty()) {
+                    errorLabel.setText("Please ensure all fields are filled before submitting.");
+                    field.setBorder(Border.stroke(Color.RED));
+                } else {
+                    field.setBorder(Border.EMPTY);
+                    errorLabel.setText("");
+
+                    if (!(password.getText().equals(confirmPass.getText()))) {
+                        errorLabel.setText("Passwords don't match... -_-");
+                    } else {
+                        errorLabel.setText("Success");
+                    }
+
+                }
+            }
+
+        });
+
     }
+
 }
