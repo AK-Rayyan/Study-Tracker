@@ -8,6 +8,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import org.example.studytracker.Helpers.AlertHelper;
 
 import java.util.ArrayList;
 
@@ -31,6 +32,8 @@ public class SignUpPane extends BorderPane {
     private static Label errorLabel = new Label("");
 
     private static Button create = new Button("Sign Up");
+
+    private static boolean empty = true;
 
     static {
         username.setMaxWidth(150);
@@ -84,21 +87,29 @@ public class SignUpPane extends BorderPane {
 
         create.setOnAction(e -> {
 
+
             for(TextField field : fields) {
                 if (field.getText().isEmpty()) {
-                    errorLabel.setText("Please ensure all fields are filled before submitting.");
+//                    errorLabel.setText("Please ensure all fields are filled before submitting.");
+                    empty = true;
                     field.setBorder(Border.stroke(Color.RED));
                 } else {
+                    empty = false;
                     field.setBorder(Border.EMPTY);
                     errorLabel.setText("");
 
                     if (!(password.getText().equals(confirmPass.getText()))) {
-                        errorLabel.setText("Passwords don't match... -_-");
+                        AlertHelper.showWarning("Different Passwords", "Passwords don't match... -_-");
+//                        errorLabel.setText("Passwords don't match... -_-");
                     } else {
                         errorLabel.setText("Success");
                     }
 
                 }
+            }
+
+            if (empty) {
+                AlertHelper.showWarning("MISSING FIELD(S)", "Please ensure all fields are filled before submitting.");
             }
 
         });

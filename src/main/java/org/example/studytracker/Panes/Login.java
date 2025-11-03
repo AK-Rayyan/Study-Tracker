@@ -9,6 +9,9 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.*;
+import javafx.stage.Stage;
+import org.example.studytracker.HelloApplication;
+import org.example.studytracker.Scenes.SignUpScene;
 
 /**
  * Log-in page
@@ -22,7 +25,7 @@ public class Login extends VBox {
     private final PasswordField passwordField = new PasswordField();
     private final Button loginButton = new Button("Login");
 
-    public Login() {
+    public Login(Stage stage) {
 
 
         this.setBackground(Background.fill(Color.BLACK));
@@ -66,15 +69,22 @@ public class Login extends VBox {
         signUpText2.setFont(Font.font("Arial", FontWeight.BOLD, 15));
         signUpText.setFill(Color.WHITE);
         signUpText2.setFill(Color.BLUE);
+
+
         TextFlow signUpTf = new TextFlow(signUpText, signUpText2);
         signUpTf.setTextAlignment(TextAlignment.CENTER);
+
         signUpTf.setOnMouseEntered(event -> {
             signUpText2.setUnderline(true);
         });
+
         signUpTf.setOnMouseExited(event -> {
             signUpText2.setUnderline(false);
         });
-//TODO       signupTf.setOnMouseClicked(e-> handleSignUp());
+
+        signUpTf.setOnMouseClicked(e -> {
+            stage.setScene(new SignUpScene());
+        });
 
 
 
