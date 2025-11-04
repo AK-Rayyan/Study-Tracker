@@ -2,28 +2,37 @@ package org.example.studytracker;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import org.example.studytracker.Controllers.LoginController;
 import org.example.studytracker.Database.Database;
+import org.example.studytracker.POJO.User;
 import org.example.studytracker.Panes.Login;
+import org.example.studytracker.Tables.UserTable;
 
 import java.io.IOException;
 
 public class HelloApplication extends Application {
 
-    private Login login = new Login();
-    private LoginController loginController = new LoginController(login);
+    public static Stage mainStage;
 
     @Override
     public void start(Stage stage) throws IOException {
 
+        mainStage = stage;
 
-        Database.getInstance();
-        Scene scene = new Scene(login, 1024, 768);
-        stage.setTitle("Lobby");
-        stage.setScene(scene);
-        stage.show();
+       try {
+
+           Login login = new Login();
+
+           Database.getInstance();
+
+           Scene scene = new Scene(login, 1024, 768);
+           mainStage.setTitle("Lobby");
+           mainStage.setScene(scene);
+           mainStage.show();
+
+       } catch (Exception e) {
+           e.printStackTrace();
+       }
     }
 
     public static void main(String[] args) {

@@ -11,6 +11,13 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.*;
+import javafx.stage.Stage;
+import org.example.studytracker.HelloApplication;
+import org.example.studytracker.Helpers.AlertHelper;
+import org.example.studytracker.POJO.User;
+import org.example.studytracker.Scenes.HomeScene;
+import org.example.studytracker.Scenes.SignUpScene;
+import org.example.studytracker.Tables.UserTable;
 import org.example.studytracker.Helpers.NavBar;
 
 /**
@@ -64,17 +71,24 @@ public class Login extends BorderPane {
         signUpText.setFont(Font.font("Arial", FontWeight.BOLD, 15));
         signUpText2.setFont(Font.font("Arial", FontWeight.BOLD, 15));
         signUpText2.setFill(Color.BLUE);
+
+
         TextFlow signUpTf = new TextFlow(signUpText, signUpText2);
         signUpTf.setTextAlignment(TextAlignment.CENTER);
+
+
+
         signUpTf.setOnMouseEntered(event -> {
             signUpText2.setUnderline(true);
         });
+
         signUpTf.setOnMouseExited(event -> {
             signUpText2.setUnderline(false);
         });
-//TODO       signupTf.setOnMouseClicked(e-> handleSignUp());
 
-
+        signUpTf.setOnMouseClicked(e -> {
+            HelloApplication.mainStage.setScene(new SignUpScene());
+        });
 
         VBox allBox = new VBox(titleBox,loginBox,passwordBox,loginButton, signUpTf);
         allBox.setAlignment(Pos.CENTER);
@@ -108,19 +122,29 @@ public class Login extends BorderPane {
 
 
 
-    }
-    //getters
-    public String getUsername() {
-        return usernameField.getText();
-    }
+        // Login action
+        loginButton.setOnAction(e -> {
 
-    public String getPassword() {
-        return passwordField.getText();
+            UserTable userInfo = new UserTable();
+
+            try {
+                User user = userInfo.getUser(usernameField.getText());
+
+                if (usernameField.getText().isEmpty() || passwordField.getText().isEmpty()) {
+                    AlertHelper.showWarning("MISSING FIELD(S)", "Please ensure all fields are filled before submitting...");
+                }
+
+                else if (!(user.getPassword().equals(passwordField.getText()))) {
+                    AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
+                }
+
+                else {
+                    System.out.println("Successfully Logged In");
+                    HelloApplication.mainStage.setScene(new HomeScene());
+                }
+            } catch (Exception ex) {
+                AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
+            }
+        }); //Login button ends
     }
-
-    public Button getLoginButton() {
-        return loginButton;
-    }
-
-
 }
