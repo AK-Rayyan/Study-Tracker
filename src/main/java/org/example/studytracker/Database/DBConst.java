@@ -13,8 +13,8 @@ public class DBConst {
     public static final String CREATE_TABLE_USER =
             "CREATE TABLE " + TABLE_USER + " (" +
                     USER_COLUMN_ID + " int NOT NULL AUTO_INCREMENT," +
-                    USER_COLUMN_USERNAME + " varchar(50)," + "UNIQUE" +
-                    USER_COLUMN_EMAIL + " varchar(100)," + "UNIQUE" +
+                    USER_COLUMN_USERNAME + " varchar(50) UNIQUE," +
+                    USER_COLUMN_EMAIL + " varchar(100) UNIQUE," +
                     USER_COLUMN_PASSWORD + " varchar(255)," +
                     "PRIMARY KEY (" + USER_COLUMN_ID + ")" +
                     ");";

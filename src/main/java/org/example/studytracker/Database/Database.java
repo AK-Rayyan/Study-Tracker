@@ -56,6 +56,10 @@ public class Database {
         return instance;
     }
 
+    public Connection getConnection() {
+        return connection;
+    }
+
 
     public void createTable(String tableName, String tableQuery, Connection connection) throws SQLException {
         Statement createTable;
