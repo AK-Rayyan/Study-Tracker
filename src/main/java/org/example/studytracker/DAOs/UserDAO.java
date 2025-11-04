@@ -6,5 +6,8 @@ import java.util.ArrayList;
 
 public interface UserDAO {
     public ArrayList<User> getAllUsers();
-    public User getUser(int id);
+    public User getUser(String username);
+    public void addUser(User user);
+    public void updateUser();
+    public void deleteUser();
 }

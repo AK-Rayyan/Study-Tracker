@@ -2,9 +2,13 @@ package org.example.studytracker.Tables;
 
 import org.example.studytracker.DAOs.UserDAO;
 import org.example.studytracker.Database.Database;
+import org.example.studytracker.HelloApplication;
+import org.example.studytracker.Helpers.AlertHelper;
 import org.example.studytracker.POJO.User;
+import org.example.studytracker.Scenes.HomeScene;
 
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
@@ -39,8 +43,8 @@ public class UserTable implements UserDAO {
     }
 
     @Override
-    public User getUser(int id) {
-        String query = "SELECT * FROM " + TABLE_USER + " WHERE " + USER_COLUMN_ID + " = " + id;
+    public User getUser(String username) {
+        String query = "SELECT * FROM " + TABLE_USER + " WHERE " + USER_COLUMN_USERNAME + " = '" + username + "'";
 
         try {
             Statement getUser = db.getConnection().createStatement();
@@ -60,4 +64,33 @@ public class UserTable implements UserDAO {
 
         return null;
     }
+
+    @Override
+    public void addUser(User user) {
+        boolean success = true;
+        String query = "INSERT INTO " + TABLE_USER +
+                "(" + USER_COLUMN_USERNAME + "," +
+                USER_COLUMN_EMAIL + "," +
+                USER_COLUMN_PASSWORD + ") VALUES ('" +
+                user.getUsername() + "','" + user.getEmail() + "','" + user.getPassword() + "')";
+
+        try {
+            db.getConnection().createStatement().execute(query);
+            System.out.println("User Created");
+        } catch (SQLException e) {
+            success = false;
+            AlertHelper.showWarning("DUPLICATE ACCOUNT","Account already exists... Please sign in");
+        }
+
+        if (success) {
+            HelloApplication.mainStage.setScene(new HomeScene());
+        }
+    }
+
+    @Override
+    public void deleteUser() {}
+
+    @Override
+    public void updateUser() {}
+
 }

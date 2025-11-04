@@ -8,7 +8,11 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
+import org.example.studytracker.POJO.User;
+import org.example.studytracker.Scenes.HomeScene;
+import org.example.studytracker.Tables.UserTable;
 
 import java.util.ArrayList;
 
@@ -84,6 +88,7 @@ public class SignUpPane extends BorderPane {
     public SignUpPane() {
 
         setCenter(pane);
+        UserTable userInfo = new UserTable();
 
         create.setOnAction(e -> {
 
@@ -97,15 +102,15 @@ public class SignUpPane extends BorderPane {
                     empty = false;
                     field.setBorder(Border.EMPTY);
                     errorLabel.setText("");
-
-                    if (!(password.getText().equals(confirmPass.getText()))) {
-                        AlertHelper.showWarning("Different Passwords", "Passwords don't match... -_-");
-//                        errorLabel.setText("Passwords don't match... -_-");
-                    } else {
-                        errorLabel.setText("Success");
-                    }
-
                 }
+            }
+
+            if (!(password.getText().equals(confirmPass.getText()))) {
+                AlertHelper.showWarning("Different Passwords", "Passwords don't match... -_-");
+//                        errorLabel.setText("Passwords don't match... -_-");
+            } else {
+                User user = new User(username.getText(), email.getText(), password.getText());
+                userInfo.addUser(user);
             }
 
             if (empty) {
