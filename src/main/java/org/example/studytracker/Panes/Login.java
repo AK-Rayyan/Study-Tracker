@@ -6,19 +6,16 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.*;
-import javafx.stage.Stage;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.Scenes.HomeScene;
 import org.example.studytracker.Scenes.SignUpScene;
 import org.example.studytracker.Tables.UserTable;
-import org.example.studytracker.Helpers.NavBar;
 
 /**
  * Log-in page
@@ -90,61 +87,40 @@ public class Login extends BorderPane {
             HelloApplication.mainStage.setScene(new SignUpScene());
         });
 
-        VBox allBox = new VBox(titleBox,loginBox,passwordBox,loginButton, signUpTf);
-        allBox.setAlignment(Pos.CENTER);
-        allBox.setPadding(new Insets(0,0,0,-80));
-
-        allBox.setSpacing(10);
-
-
+        VBox centerBox = new VBox(titleBox,loginBox,passwordBox,loginButton, signUpTf);
+        centerBox.setAlignment(Pos.CENTER);
+        centerBox.setSpacing(10);
 
         //Add nodes to Vbox
-        this.setCenter(allBox);
-
-        //nav bar
-        NavBar navBar = new NavBar();
-        this.setLeft(navBar);
-        navBar.setVisible(false);
-
-        //nav bar button
-        ImageView menu = new ImageView(new Image("menu.png"));
-        menu.setFitWidth(45);
-        menu.setPreserveRatio(true);
-        menu.setPickOnBounds(true);
+        this.setCenter(centerBox);
 
 
-        this.setTop(menu);
-        menu.setOnMouseClicked(event -> {
-            navBar.setVisible(!navBar.isVisible());
-        });
+        loginButton.setOnAction(e -> login());
+        passwordField.setOnAction(e -> login());
+        usernameField.setOnAction(e -> login());
 
 
-
-
-
-        // Login action
-        loginButton.setOnAction(e -> {
-
-            UserTable userInfo = new UserTable();
+    }
+    public void login(){
+    UserTable userInfo = new UserTable();
 
             try {
-                User user = userInfo.getUser(usernameField.getText());
+        User user = userInfo.getUser(usernameField.getText());
 
-                if (usernameField.getText().isEmpty() || passwordField.getText().isEmpty()) {
-                    AlertHelper.showWarning("MISSING FIELD(S)", "Please ensure all fields are filled before submitting...");
-                }
+        if (usernameField.getText().isEmpty() || passwordField.getText().isEmpty()) {
+            AlertHelper.showWarning("MISSING FIELD(S)", "Please ensure all fields are filled before submitting...");
+        }
 
-                else if (!(user.getPassword().equals(passwordField.getText()))) {
-                    AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
-                }
+        else if (!(user.getPassword().equals(passwordField.getText()))) {
+            AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
+        }
 
-                else {
-                    System.out.println("Successfully Logged In");
-                    HelloApplication.mainStage.setScene(new HomeScene());
-                }
-            } catch (Exception ex) {
-                AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
-            }
-        }); //Login button ends
+        else {
+            System.out.println("Successfully Logged In");
+            HelloApplication.mainStage.setScene(new HomeScene());
+        }
+    } catch (Exception ex) {
+        AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
     }
+}
 }
