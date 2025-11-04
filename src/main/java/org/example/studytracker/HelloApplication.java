@@ -3,8 +3,6 @@ package org.example.studytracker;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-//import org.example.studytracker.Controllers.LoginController;
-import org.example.studytracker.DAOs.UserDAO;
 import org.example.studytracker.Database.Database;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.Panes.Login;

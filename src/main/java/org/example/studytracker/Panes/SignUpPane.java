@@ -105,16 +105,16 @@ public class SignUpPane extends BorderPane {
                 }
             }
 
-            if (!(password.getText().equals(confirmPass.getText()))) {
-                AlertHelper.showWarning("Different Passwords", "Passwords don't match... -_-");
-//                        errorLabel.setText("Passwords don't match... -_-");
-            } else {
-                User user = new User(username.getText(), email.getText(), password.getText());
-                userInfo.addUser(user);
-            }
-
             if (empty) {
                 AlertHelper.showWarning("MISSING FIELD(S)", "Please ensure all fields are filled before submitting.");
+            } else {
+                if (!(password.getText().equals(confirmPass.getText()))) {
+                    AlertHelper.showWarning("Different Passwords", "Passwords don't match... -_-");
+//                        errorLabel.setText("Passwords don't match... -_-");
+                } else {
+                    User user = new User(username.getText(), email.getText(), password.getText());
+                    userInfo.addUser(user);
+                }
             }
 
         });
