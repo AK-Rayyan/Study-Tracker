@@ -4,7 +4,9 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.example.studytracker.Database.Database;
+import org.example.studytracker.Helpers.ControlCenter;
 import org.example.studytracker.POJO.User;
+import org.example.studytracker.Panes.HomePane;
 import org.example.studytracker.Panes.Login;
 import org.example.studytracker.Tables.UserTable;
 
@@ -20,9 +22,7 @@ public class HelloApplication extends Application {
         mainStage = stage;
 
        try {
-
            Login login = new Login();
-
            Database.getInstance();
 
            Scene scene = new Scene(login, 1024, 768);

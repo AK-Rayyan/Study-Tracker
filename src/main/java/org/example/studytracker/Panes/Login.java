@@ -28,6 +28,7 @@ public class Login extends BorderPane {
     private final TextField usernameField = new TextField();
     private final PasswordField passwordField = new PasswordField();
     private final Button loginButton = new Button("Login");
+    private boolean loggedIn = false;
 
     public Login() {
 

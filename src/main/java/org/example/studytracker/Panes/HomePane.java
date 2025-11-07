@@ -1,32 +1,44 @@
 package org.example.studytracker.Panes;
 
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.*;
+import org.example.studytracker.Helpers.ControlCenter;
 import org.example.studytracker.Helpers.NavBar;
 
 public class HomePane extends BorderPane {
 
     public HomePane() {
-
+        // Center content
         setCenter(new Label("Home"));
 
-
-        //nav bar
+        // Navigation bar (left side)
         NavBar navBar = new NavBar();
-        this.setLeft(navBar);
+        setLeft(navBar);
         navBar.setVisible(false);
 
-        //nav bar button
+        // Menu icon
         ImageView menu = new ImageView(new Image("menu.png"));
-        menu.setFitWidth(45);
+        menu.setFitWidth(35);
         menu.setPreserveRatio(true);
         menu.setPickOnBounds(true);
-        this.setTop(menu);
+
+        // Control center (right side)
+        ControlCenter controlCenter = new ControlCenter();
+
+        // Top bar layout
+        BorderPane topBar = new BorderPane();
+        topBar.setPadding(new Insets(10));
+        topBar.setLeft(menu);
+        topBar.setRight(controlCenter);
+        setTop(topBar);
+
+        // Menu toggle action
         menu.setOnMouseClicked(event -> {
             navBar.setVisible(!navBar.isVisible());
         });
     }
-
 }
