@@ -12,6 +12,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.*;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
+import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.Scenes.HomeScene;
 import org.example.studytracker.Scenes.SignUpScene;
@@ -28,8 +29,6 @@ public class Login extends BorderPane {
     private final TextField usernameField = new TextField();
     private final PasswordField passwordField = new PasswordField();
     private final Button loginButton = new Button("Login");
-    private boolean loggedIn = false;
-
     public Login() {
 
 
@@ -118,6 +117,9 @@ public class Login extends BorderPane {
 
         else {
             System.out.println("Successfully Logged In");
+            //track logged in user
+            SessionManager.login(user);
+
             HelloApplication.mainStage.setScene(new HomeScene());
         }
     } catch (Exception ex) {
