@@ -3,18 +3,15 @@ package org.example.studytracker;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.example.studytracker.Database.Database;
-import org.example.studytracker.POJO.User;
-import org.example.studytracker.Panes.CategoriesPane;
+import org.example.studytracker.Panes.TasksPane;
 import org.example.studytracker.Panes.Login;
-import org.example.studytracker.Tables.UserTable;
 
 import java.io.IOException;
 
 public class HelloApplication extends Application {
 
     public static Stage mainStage;
-    public static CategoriesPane cat = new CategoriesPane();
+    public static TasksPane cat = new TasksPane();
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -25,7 +22,7 @@ public class HelloApplication extends Application {
 
            Login login = new Login();
 
-           Database.getInstance();
+//           Database.getInstance();
 
            Scene scene = new Scene(cat, 1024, 768);
            mainStage.setTitle("Lobby");

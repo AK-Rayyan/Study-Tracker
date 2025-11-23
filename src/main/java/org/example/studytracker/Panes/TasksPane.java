@@ -8,19 +8,28 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import org.example.studytracker.POJO.Task;
+import org.example.studytracker.TaskEditOverlay;
+
 import java.util.Date;
 
 
-public class CategoriesPane extends BorderPane {
+public class TasksPane extends StackPane {
 
     private static final Label heading = new Label("Task");
     private static final Button addCards = new Button("+");
     public static final FlowPane cardsDisplay = new FlowPane(Orientation.HORIZONTAL,20, 20);
+    public static final StackPane overlayWrapper = new StackPane();
+    private static final TaskEditOverlay taskOverlay = new TaskEditOverlay(overlayWrapper);
 
     private static int counter = 0;
 
 
     static {
+        overlayWrapper.getChildren().add(taskOverlay);
+        overlayWrapper.setStyle("-fx-background-color: rgba(0, 0, 0, 0.5);");
+        overlayWrapper.setVisible(false);
+
+
         heading.setFont(Font.font(28));
 
         Task cardExample = new Task(1, 1, "MAD102", "Example Task", new Date(), false);
@@ -35,7 +44,7 @@ public class CategoriesPane extends BorderPane {
         cardsDisplay.getChildren().addAll(cardExample, addCards);
     }
 
-    public CategoriesPane() {
+    public TasksPane() {
 
         VBox mainPage = new VBox(20);
         mainPage.setPadding(new Insets(30));
@@ -47,18 +56,21 @@ public class CategoriesPane extends BorderPane {
         scroll.setFitToHeight(true);
 
         addCards.setOnAction(e -> {
-            counter++;
+            overlayWrapper.setVisible(true);
+        });
 
-            Task newCard = new Task(1, 1, "MAD102", "Quiz 3", new Date(), false);
-            newCard.getChildren().addAll(new Label(String.valueOf(counter)));
+        this.getChildren().addAll(scroll, overlayWrapper);
+    }
 
+    public void addNewTask() {
+        counter++;
 
-            cardsDisplay.getChildren().remove(addCards);
-            cardsDisplay.getChildren().addAll(newCard, addCards);
+        Task newCard = new Task(1, 1, "MAD102", "Quiz 3", new Date(), false);
+        newCard.getChildren().addAll(new Label(String.valueOf(counter)));
 
+        cardsDisplay.getChildren().remove(addCards);
+        cardsDisplay.getChildren().addAll(newCard, addCards);
 
-        }); // end of button function
-
-        setCenter(scroll);
+        overlayWrapper.setVisible(false);
     }
 }

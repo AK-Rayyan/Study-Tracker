@@ -52,13 +52,12 @@ public class Task extends VBox {
 
         // delete button
         deleteButton.setOnAction(event -> {
-//                cardRow1.getChildren().remove(newCard);
-//                cardRow2.getChildren().remove(newCard);
             HelloApplication.cat.cardsDisplay.getChildren().remove(this);
         });
 
         // editing button
         setOnMouseClicked(e -> {
+            HelloApplication.cat.overlayWrapper.setVisible(true);;
             System.out.println("Editing Card");
         });
 
