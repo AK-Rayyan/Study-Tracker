@@ -3,7 +3,8 @@ package org.example.studytracker;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.example.studytracker.Panes.TasksPane;
+import org.example.studytracker.Database.Database;
+import org.example.studytracker.POJO.User;
 import org.example.studytracker.Panes.Login;
 
 import java.io.IOException;
@@ -11,7 +12,8 @@ import java.io.IOException;
 public class HelloApplication extends Application {
 
     public static Stage mainStage;
-    public static TasksPane cat = new TasksPane();
+    public static User user;
+//    public static TasksPane cat = new TasksPane();
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -22,9 +24,16 @@ public class HelloApplication extends Application {
 
            Login login = new Login();
 
-//           Database.getInstance();
+           Database.getInstance();
 
-           Scene scene = new Scene(cat, 1024, 768);
+//           CategoryTable categoryTable = new CategoryTable();
+//           ArrayList<Category> catList = categoryTable.getAllCategories();
+//           for (Category cats : catList) {
+//               System.out.println(cats.getCatId() + " " + cats.getCatName());
+//               System.out.println("\n Next \n");
+//           }
+
+           Scene scene = new Scene(login, 1024, 768);
            mainStage.setTitle("Lobby");
            mainStage.setFullScreen(true);
            mainStage.setScene(scene);

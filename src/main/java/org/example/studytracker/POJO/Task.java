@@ -5,6 +5,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import org.example.studytracker.HelloApplication;
+import org.example.studytracker.Panes.HomePane;
+import org.example.studytracker.Panes.TasksPane;
 
 import java.util.Date;
 
@@ -52,12 +54,12 @@ public class Task extends VBox {
 
         // delete button
         deleteButton.setOnAction(event -> {
-            HelloApplication.cat.cardsDisplay.getChildren().remove(this);
+            TasksPane.cardsDisplay.getChildren().remove(this);
         });
 
         // editing button
         setOnMouseClicked(e -> {
-            HelloApplication.cat.overlayWrapper.setVisible(true);;
+            TasksPane.overlayWrapper.setVisible(true);;
             System.out.println("Editing Card");
         });
 

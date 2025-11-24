@@ -8,8 +8,15 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.util.StringConverter;
 import org.example.studytracker.POJO.Category;
 import org.example.studytracker.POJO.Course;
+import org.example.studytracker.POJO.User;
+import org.example.studytracker.POJO.UserCategory;
+import org.example.studytracker.Panes.TasksPane;
+import org.example.studytracker.Tables.UserCategoryTable;
+
+import java.util.concurrent.locks.Condition;
 
 public class TaskEditOverlay extends StackPane {
 
@@ -75,7 +82,10 @@ public class TaskEditOverlay extends StackPane {
     }
 
 
-    public TaskEditOverlay(StackPane overlayWrapper) {
+    public TaskEditOverlay(StackPane overlayWrapper, User user) {
+
+        UserCategoryTable uct = new UserCategoryTable();
+        categoryField.setItems(FXCollections.observableList(uct.getAllUserCategories(user)));
 
         vBox.getChildren().addAll(title, formGrid, submit);
         vBox.setAlignment(Pos.TOP_CENTER);
@@ -94,7 +104,7 @@ public class TaskEditOverlay extends StackPane {
         });
 
         submit.setOnAction(e -> {
-            HelloApplication.cat.addNewTask();
+            TasksPane.addNewTask();
         });
     }
 }

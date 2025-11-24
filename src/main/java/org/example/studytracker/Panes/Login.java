@@ -120,6 +120,7 @@ public class Login extends VBox {
                 else {
                     System.out.println("Successfully Logged In");
                     HelloApplication.mainStage.setScene(new HomeScene());
+                    HelloApplication.user = user;
                 }
             } catch (Exception ex) {
                 AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");

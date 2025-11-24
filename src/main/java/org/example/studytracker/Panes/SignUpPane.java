@@ -11,7 +11,9 @@ import javafx.scene.text.Font;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
 import org.example.studytracker.POJO.User;
+import org.example.studytracker.POJO.UserCategory;
 import org.example.studytracker.Scenes.HomeScene;
+import org.example.studytracker.Tables.UserCategoryTable;
 import org.example.studytracker.Tables.UserTable;
 
 import java.util.ArrayList;
@@ -114,6 +116,14 @@ public class SignUpPane extends BorderPane {
                 } else {
                     User user = new User(username.getText(), email.getText(), password.getText());
                     userInfo.addUser(user);
+
+                    UserCategoryTable uct = new UserCategoryTable();
+
+                    for (int i = 0; i <= 6; i++) {
+                        uct.addCategory(new UserCategory(userInfo.getUser(username.getText()).getId(), (i+1)));
+                    }
+
+
                 }
             }
 

@@ -7,10 +7,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
+import org.example.studytracker.HelloApplication;
 import org.example.studytracker.POJO.Task;
 import org.example.studytracker.TaskEditOverlay;
 
 import java.util.Date;
+
 
 
 public class TasksPane extends StackPane {
@@ -19,13 +21,11 @@ public class TasksPane extends StackPane {
     private static final Button addCards = new Button("+");
     public static final FlowPane cardsDisplay = new FlowPane(Orientation.HORIZONTAL,20, 20);
     public static final StackPane overlayWrapper = new StackPane();
-    private static final TaskEditOverlay taskOverlay = new TaskEditOverlay(overlayWrapper);
 
     private static int counter = 0;
 
 
     static {
-        overlayWrapper.getChildren().add(taskOverlay);
         overlayWrapper.setStyle("-fx-background-color: rgba(0, 0, 0, 0.5);");
         overlayWrapper.setVisible(false);
 
@@ -46,6 +46,9 @@ public class TasksPane extends StackPane {
 
     public TasksPane() {
 
+        TaskEditOverlay taskOverlay = new TaskEditOverlay(overlayWrapper, HelloApplication.user);
+        overlayWrapper.getChildren().add(taskOverlay);
+
         VBox mainPage = new VBox(20);
         mainPage.setPadding(new Insets(30));
         mainPage.getChildren().addAll(heading, cardsDisplay);
@@ -62,7 +65,7 @@ public class TasksPane extends StackPane {
         this.getChildren().addAll(scroll, overlayWrapper);
     }
 
-    public void addNewTask() {
+    public static void addNewTask() {
         counter++;
 
         Task newCard = new Task(1, 1, "MAD102", "Quiz 3", new Date(), false);

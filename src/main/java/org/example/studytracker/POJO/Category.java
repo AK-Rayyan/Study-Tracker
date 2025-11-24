@@ -1,11 +1,11 @@
 package org.example.studytracker.POJO;
 
 public class Category {
-    private int id;
+    private int catId;
     private String catName;
 
-    public Category(int id, String catName) {
-        this.id = id;
+    public Category(int catId, String catName) {
+        this.catId = catId;
         this.catName = catName;
     }
 
@@ -13,11 +13,11 @@ public class Category {
         this.catName = catName;
     }
 
-    public int getId() {
-        return id;
+    public int getCatId() {
+        return catId;
     }
-    public void setId(int id) {
-        this.id = id;
+    public void setCatId(int catId) {
+        this.catId = catId;
     }
 
     public String getCatName() {
@@ -25,5 +25,10 @@ public class Category {
     }
     public void setCatName(String catName) {
         this.catName = catName;
+    }
+
+    @Override
+    public String toString() {
+        return catName;
     }
 }

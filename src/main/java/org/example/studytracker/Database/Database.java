@@ -6,8 +6,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import static org.example.studytracker.Database.DBConst.CREATE_TABLE_USER;
-import static org.example.studytracker.Database.DBConst.TABLE_USER;
+import static org.example.studytracker.Database.DBConst.*;
 
 public class Database {
 
@@ -44,6 +43,10 @@ public class Database {
 
             createTable(TABLE_USER, CREATE_TABLE_USER, connection);
 
+            createTable(TABLE_CATEGORY, CREATE_TABLE_CATEGORY, connection);
+            insertInfo(TABLE_CATEGORY, INSERT_INFO_CATEGORY, connection);
+            createTable(TABLE_USER_CATEGORY, CREATE_TABLE_USER_CATEGORY, connection);
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -73,6 +76,28 @@ public class Database {
             createTable.execute(tableQuery);
             System.out.println("Table " + tableName + " created");
         }
+    }
+
+    public void insertInfo(String tableName, String tableQuery, Connection connection) throws SQLException {
+        String countQuery = "SELECT COUNT(*) FROM " + tableName;
+        int rowCount = 0;
+
+        try (Statement statement = connection.createStatement()) {
+
+            ResultSet resultSet = statement.executeQuery(countQuery);
+
+            if (resultSet.next()) {
+               rowCount = resultSet.getInt(1);
+            }
+
+            if (rowCount == 0) {
+                statement.executeUpdate(tableQuery);
+                System.out.println("Initial categories inserted successfully.");
+            } else {
+                System.out.println(tableName + " table already populated.");
+            }
+        }
+
     }
 
  }
