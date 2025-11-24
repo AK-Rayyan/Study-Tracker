@@ -1,6 +1,9 @@
 package org.example.studytracker.Helpers;
 
+import javafx.scene.Scene;
+import org.example.studytracker.HelloApplication;
 import org.example.studytracker.POJO.User;
+import org.example.studytracker.Panes.LoginPane;
 
 /**
  * Manages the currently logged-in user.
@@ -22,6 +25,9 @@ public class SessionManager {
 
     public static void logout() {
         currentUser = null;
+        if (!SessionManager.isLoggedIn()) {
+            HelloApplication.mainStage.setScene(new Scene(new LoginPane(),1024, 768));
+        }
     }
 
     // Check if someone is logged in

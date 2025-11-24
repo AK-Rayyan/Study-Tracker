@@ -13,7 +13,6 @@ import javafx.scene.text.Font;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
 import org.example.studytracker.POJO.User;
-import org.example.studytracker.Scenes.HomeScene;
 import org.example.studytracker.Tables.UserTable;
 
 import java.util.ArrayList;
@@ -123,7 +122,7 @@ public class SignUpPane extends BorderPane {
 
         this.setOnKeyPressed(e->{
             if (e.getCode() == KeyCode.ESCAPE) {
-                HelloApplication.mainStage.setScene(new Scene(new Login(),1024, 768));
+                HelloApplication.mainStage.setScene(new Scene(new LoginPane(),1024, 768));
             }
         });
 

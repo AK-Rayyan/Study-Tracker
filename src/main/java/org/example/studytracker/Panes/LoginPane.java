@@ -6,7 +6,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.*;
@@ -22,14 +21,14 @@ import org.example.studytracker.Tables.UserTable;
  * Log-in page
  *
  */
-public class Login extends BorderPane {
+public class LoginPane extends BorderPane {
 
 
     //variables
     private final TextField usernameField = new TextField();
     private final PasswordField passwordField = new PasswordField();
     private final Button loginButton = new Button("Login");
-    public Login() {
+    public LoginPane() {
 
 
 
