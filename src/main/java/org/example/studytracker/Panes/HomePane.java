@@ -24,9 +24,14 @@ public class HomePane extends BorderPane {
         menu.setPreserveRatio(true);
         menu.setPickOnBounds(true);
         this.setTop(menu);
-        menu.setOnMouseClicked(event -> {
-            navBar.setVisible(!navBar.isVisible());
+        // Mouser on hover
+        menu.setOnMouseEntered(e -> navBar.setVisible(true));
+        navBar.setOnMouseExited(e -> {
+            if (!menu.isHover()) {
+                navBar.setVisible(false);
+            }
         });
+
     }
 
 }
