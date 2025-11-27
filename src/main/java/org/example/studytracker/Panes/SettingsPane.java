@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import org.example.studytracker.HelloApplication;
+import org.example.studytracker.Helpers.NavBar;
 import org.example.studytracker.Helpers.SessionManager;
 
 public class SettingsPane extends BorderPane {
@@ -30,6 +31,8 @@ public class SettingsPane extends BorderPane {
         Button btnLogout = new Button("Logout");
         btnLogout.setPrefSize(150,35);
 
+        NavBar navBar = new NavBar();
+
 
         sidebar.getChildren().addAll(
                 btnSounds,
@@ -41,10 +44,8 @@ public class SettingsPane extends BorderPane {
         sidebar.setAlignment(Pos.CENTER);
         sidebar.setSpacing(100);
 
-        // === Content Area ===
         VBox content = new VBox(20);
         content.setPadding(new Insets(20));
-        content.setStyle("-fx-background-color: #FFFFFF;");
         content.setPrefWidth(400);
 
         Label placeholder = new Label("Select a setting from the right.");
@@ -52,8 +53,7 @@ public class SettingsPane extends BorderPane {
         content.getChildren().add(placeholder);
 
         // Button actions
-        UserInfoSettings userSettings = new UserInfoSettings();
-        btnUserInfo.setOnAction(e -> setContent(content, userSettings));
+        btnUserInfo.setOnAction(e -> setContent(content, new UserInfoSettings()));
         btnLogout.setOnMouseClicked(e -> SessionManager.logout());
 
         // Add sidebar + content
@@ -61,6 +61,7 @@ public class SettingsPane extends BorderPane {
         content.setAlignment(Pos.TOP_CENTER);
         setCenter(content);
         setRight(sidebar);
+        setLeft(navBar);
     }
 
     private void setContent(VBox content, Node node) {
