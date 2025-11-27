@@ -4,8 +4,6 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import org.example.studytracker.HelloApplication;
-import org.example.studytracker.Panes.HomePane;
 import org.example.studytracker.Panes.TasksPane;
 
 import java.util.Date;
@@ -17,25 +15,31 @@ public class Task extends VBox {
     private String courseID;
     private String taskName;
     private Date dueDate;
+    private int priorityId;
     private boolean status;
+    private int weight;
 
-    public Task(int taskID, int userID, int categoryID, String courseID, String taskName, Date dueDate, boolean status) {
+    public Task(int taskID, int userID, int categoryID, String courseID, String taskName, Date dueDate, int priorityId, boolean status, int weight) {
         this.taskID = taskID;
         this.userID = userID;
         this.categoryID = categoryID;
         this.courseID = courseID;
         this.taskName = taskName;
         this.dueDate = dueDate;
+        this.priorityId = priorityId;
         this.status = status;
+        this.weight = weight;
     }
 
-    public Task(int userID, int categoryID, String courseID, String taskName, Date dueDate, boolean status) {
+    public Task(int userID, int categoryID, String courseID, String taskName, Date dueDate, int priorityId, boolean status, int weight) {
         this.userID = userID;
         this.categoryID = categoryID;
         this.courseID = courseID;
         this.taskName = taskName;
         this.dueDate = dueDate;
+        this.priorityId = priorityId;
         this.status = status;
+        this.weight = weight;
 
         setPadding(new Insets(20));
         setSpacing(20);
@@ -112,5 +116,19 @@ public class Task extends VBox {
     }
     public void setStatus(boolean status) {
         this.status = status;
+    }
+
+    public int getPriorityId() {
+        return priorityId;
+    }
+    public void setPriorityId(int priorityId) {
+        this.priorityId = priorityId;
+    }
+
+    public int getWeight() {
+        return weight;
+    }
+    public void setWeight(int weight) {
+        this.weight = weight;
     }
 }

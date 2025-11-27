@@ -118,10 +118,11 @@ public class SignUpPane extends BorderPane {
                     userInfo.addUser(user);
 
                     UserCategoryTable uct = new UserCategoryTable();
-
                     for (int i = 0; i <= 6; i++) {
-                        uct.addCategory(new UserCategory(userInfo.getUser(username.getText()).getId(), (i+1)));
+                        uct.addUserCategory(new UserCategory(userInfo.getUser(username.getText()).getId(), (i+1)));
                     }
+
+
 
 
                 }

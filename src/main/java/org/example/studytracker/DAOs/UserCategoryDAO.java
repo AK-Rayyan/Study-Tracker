@@ -8,6 +8,6 @@ import java.util.ArrayList;
 
 public interface UserCategoryDAO {
     public ArrayList<Category> getAllUserCategories(User user);
-    public UserCategory getUserCategory(int userId);
-    public void addCategory(UserCategory userCategory);
+    public void addUserCategory(UserCategory userCategory);
+    public void deleteUserCategory(UserCategory userCategory);
 }

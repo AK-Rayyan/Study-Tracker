@@ -32,7 +32,7 @@ public class TasksPane extends StackPane {
 
         heading.setFont(Font.font(28));
 
-        Task cardExample = new Task(1, 1, "MAD102", "Example Task", new Date(), false);
+        Task cardExample = new Task(1, 1, "MAD102", "Example Task", new Date(), 1 , false, 25);
 
         addCards.setPadding(new Insets(20));
         addCards.setPrefSize(200, 150);
@@ -68,7 +68,7 @@ public class TasksPane extends StackPane {
     public static void addNewTask() {
         counter++;
 
-        Task newCard = new Task(1, 1, "MAD102", "Quiz 3", new Date(), false);
+        Task newCard = new Task(1, 1, "MAD102", "Example Task", new Date(), 1 , false, 25);
         newCard.getChildren().addAll(new Label(String.valueOf(counter)));
 
         cardsDisplay.getChildren().remove(addCards);

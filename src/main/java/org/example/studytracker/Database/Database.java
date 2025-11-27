@@ -16,7 +16,6 @@ public class Database {
     private static ArrayList<String> dbArray = new ArrayList<>();
 
     static {
-
         try {
             Scanner read = new Scanner(file);
 
@@ -28,7 +27,6 @@ public class Database {
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     private Database() {
@@ -41,11 +39,29 @@ public class Database {
                             dbArray.get(2));
             System.out.println("Created connection");
 
+            // User
             createTable(TABLE_USER, CREATE_TABLE_USER, connection);
 
+            // Category
             createTable(TABLE_CATEGORY, CREATE_TABLE_CATEGORY, connection);
             insertInfo(TABLE_CATEGORY, INSERT_INFO_CATEGORY, connection);
             createTable(TABLE_USER_CATEGORY, CREATE_TABLE_USER_CATEGORY, connection);
+
+            // Instructor
+            createTable(TABLE_INSTRUCTOR, CREATE_TABLE_INSTRUCTOR, connection);
+            createTable(TABLE_USER_INSTRUCTOR, CREATE_TABLE_USER_INSTRUCTOR, connection);
+
+            // Course
+            createTable(TABLE_COURSE, CREATE_TABLE_COURSE, connection);
+            createTable(TABLE_USER_COURSE, CREATE_TABLE_USER_COURSE, connection);
+
+            // Priority
+            createTable(TABLE_PRIORITY, CREATE_TABLE_PRIORITY, connection);
+            insertInfo(TABLE_PRIORITY, INSERT_INFO_PRIORITY, connection);
+
+            // Task
+            createTable(TABLE_TASK, CREATE_TABLE_TASK, connection);
+
 
         } catch (Exception e) {
             e.printStackTrace();

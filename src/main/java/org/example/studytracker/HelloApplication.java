@@ -13,7 +13,6 @@ public class HelloApplication extends Application {
 
     public static Stage mainStage;
     public static User user;
-//    public static TasksPane cat = new TasksPane();
 
     @Override
     public void start(Stage stage) throws IOException {

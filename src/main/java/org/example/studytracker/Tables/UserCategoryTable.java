@@ -14,12 +14,10 @@ import java.sql.Statement;
 import java.util.ArrayList;
 
 import static org.example.studytracker.Database.DBConst.*;
-import static org.example.studytracker.Database.DBConst.USER_COLUMN_PASSWORD;
 
 public class UserCategoryTable implements UserCategoryDAO {
 
     Database db = Database.getInstance();
-    ArrayList<UserCategory> userCategories;
 
     @Override
     public ArrayList<Category> getAllUserCategories(User user) {
@@ -55,21 +53,21 @@ public class UserCategoryTable implements UserCategoryDAO {
     }
 
     @Override
-    public UserCategory getUserCategory(int userId) {
-        return null;
-    }
-
-    @Override
-    public void addCategory(UserCategory userCategory) {
+    public void addUserCategory(UserCategory userCategory) {
         String query = "INSERT INTO " + TABLE_USER_CATEGORY +
-                "(" + USER_CATEGORY_COLUMN_USER_ID + "," + USER_CATEGORY_COLUMN_CATEGORY_ID + ") VALUES ('" +
-                userCategory.getUserId() + "','" + userCategory.getCatId() + "');";
+                "(" + USER_CATEGORY_COLUMN_USER_ID + "," + USER_CATEGORY_COLUMN_CATEGORY_ID + ") VALUES (" +
+                userCategory.getUserId() + "," + userCategory.getCatId() + ");";
 
         try {
             db.getConnection().createStatement().execute(query);
-            System.out.println("Category Created");
+            System.out.println("Category Assigned");
         } catch (SQLException e) {
-//            AlertHelper.showWarning("DUPLICATE Category","Category already exists...");
+            AlertHelper.showWarning("DUPLICATE UserCategory","UserCategory already assigned...");
         }
+    }
+
+    @Override
+    public void deleteUserCategory(UserCategory userCategory) {
+
     }
 }
