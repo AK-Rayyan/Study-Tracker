@@ -1,10 +1,10 @@
 package org.example.studytracker.Scenes;
 
 import javafx.scene.Scene;
-import org.example.studytracker.Panes.LoginPane;
+import org.example.studytracker.Panes.Login;
 
 public class LoginScene extends Scene {
     public LoginScene() {
-        super(new LoginPane(),1024,768);
+        super(new Login(),1024,768);
     }
 }

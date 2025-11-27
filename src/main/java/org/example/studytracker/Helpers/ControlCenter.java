@@ -10,7 +10,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import org.example.studytracker.HelloApplication;
-import org.example.studytracker.Panes.LoginPane;
+import org.example.studytracker.Panes.Login;
 
 public class ControlCenter extends StackPane {
 

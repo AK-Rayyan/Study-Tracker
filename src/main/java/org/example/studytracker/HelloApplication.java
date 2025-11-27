@@ -6,6 +6,7 @@ import javafx.stage.Stage;
 import org.example.studytracker.Database.Database;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.Panes.Login;
+import org.example.studytracker.Panes.SettingsPane;
 
 import java.io.IOException;
 
@@ -22,6 +23,7 @@ public class HelloApplication extends Application {
        try {
 
            Login login = new Login();
+//           SettingsPane settingsPane = new SettingsPane();
 
            Database.getInstance();
 
@@ -34,7 +36,7 @@ public class HelloApplication extends Application {
 
            Scene scene = new Scene(login, 1024, 768);
            mainStage.setTitle("Lobby");
-           mainStage.setFullScreen(true);
+           mainStage.setFullScreen(false);
            mainStage.setScene(scene);
            mainStage.show();
 

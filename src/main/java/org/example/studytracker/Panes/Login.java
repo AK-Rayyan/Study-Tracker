@@ -12,8 +12,10 @@ import javafx.scene.text.*;
 import javafx.stage.Stage;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
+import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.Scenes.HomeScene;
+import org.example.studytracker.Scenes.SettingsScene;
 import org.example.studytracker.Scenes.SignUpScene;
 import org.example.studytracker.Tables.UserTable;
 
@@ -119,8 +121,9 @@ public class Login extends VBox {
 
                 else {
                     System.out.println("Successfully Logged In");
-                    HelloApplication.mainStage.setScene(new HomeScene());
-                    HelloApplication.user = user;
+                    HelloApplication.mainStage.setScene(new SettingsScene());
+                    SessionManager.login(user);
+
                 }
             } catch (Exception ex) {
                 AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");

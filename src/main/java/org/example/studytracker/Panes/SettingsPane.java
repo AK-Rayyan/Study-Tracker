@@ -2,6 +2,7 @@ package org.example.studytracker.Panes;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -13,7 +14,6 @@ public class SettingsPane extends BorderPane {
 
     public SettingsPane() {
 
-        // === Sidebar ===
         VBox sidebar = new VBox(10);
         sidebar.setPadding(new Insets(20));
         sidebar.setPrefWidth(150);
@@ -52,10 +52,8 @@ public class SettingsPane extends BorderPane {
         content.getChildren().add(placeholder);
 
         // Button actions
-        btnSounds.setOnAction(e -> setContent(content, "Sound Settings"));
-        btnUserInfo.setOnAction(e -> setContent(content, "User I nformation"));
-        btnThemes.setOnAction(e -> setContent(content, "Theme Settings"));
-        btnPreferences.setOnAction(e -> setContent(content, "Preferences"));
+        UserInfoSettings userSettings = new UserInfoSettings();
+        btnUserInfo.setOnAction(e -> setContent(content, userSettings));
         btnLogout.setOnMouseClicked(e -> SessionManager.logout());
 
         // Add sidebar + content
@@ -65,10 +63,8 @@ public class SettingsPane extends BorderPane {
         setRight(sidebar);
     }
 
-    private void setContent(VBox content, String text) {
+    private void setContent(VBox content, Node node) {
         content.getChildren().clear();
-        Label newLabel = new Label(text);
-        newLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
-        content.getChildren().add(newLabel);
+        content.getChildren().add(node);
     }
 }
