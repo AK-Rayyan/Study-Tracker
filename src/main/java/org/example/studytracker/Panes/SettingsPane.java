@@ -6,6 +6,8 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.NavBar;
@@ -31,7 +33,6 @@ public class SettingsPane extends BorderPane {
         Button btnLogout = new Button("Logout");
         btnLogout.setPrefSize(150,35);
 
-        NavBar navBar = new NavBar();
 
 
         sidebar.getChildren().addAll(
@@ -49,7 +50,6 @@ public class SettingsPane extends BorderPane {
         content.setPrefWidth(400);
 
         Label placeholder = new Label("Select a setting from the right.");
-        placeholder.setStyle("-fx-font-size: 20px;");
         content.getChildren().add(placeholder);
 
         // Button actions
@@ -61,7 +61,21 @@ public class SettingsPane extends BorderPane {
         content.setAlignment(Pos.TOP_CENTER);
         setCenter(content);
         setRight(sidebar);
-        setLeft(navBar);
+
+        //nav bar
+        NavBar navBar = new NavBar();
+        this.setLeft(navBar);
+        navBar.setVisible(false);
+
+        //nav bar button
+        ImageView menu = new ImageView(new Image("menu.png"));
+        menu.setFitWidth(45);
+        menu.setPreserveRatio(true);
+        menu.setPickOnBounds(true);
+        this.setTop(menu);
+        menu.setOnMouseClicked(event -> {
+            navBar.setVisible(!navBar.isVisible());
+        });
     }
 
     private void setContent(VBox content, Node node) {
