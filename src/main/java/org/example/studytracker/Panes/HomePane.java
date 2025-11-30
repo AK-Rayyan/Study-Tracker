@@ -62,5 +62,14 @@ public class HomePane extends BorderPane {
         // Center = your dashboard + calendar overlay
         StackPane layeredCenter = new StackPane(contentGrid, calendarOverlay);
         this.setCenter(layeredCenter);
+
+//        StackPane rootOverlay = new StackPane();
+//        AssignmentChecklistOverlay checklist = new AssignmentChecklistOverlay(rootOverlay);
+//        rootOverlay.getChildren().add(checklist);
+//        rootOverlay.setVisible(false);
+        //Causes Error
+
+
     }
+
 }
