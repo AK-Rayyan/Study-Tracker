@@ -9,7 +9,10 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Insets;
+import org.example.studytracker.AssignmentChecklistOverlay;
 import org.example.studytracker.Helpers.NavBar;
+
+import java.util.List;
 
 public class HomePane extends BorderPane {
 
@@ -22,7 +25,6 @@ public class HomePane extends BorderPane {
 
         setCenter(new Label("Home"));
 
-
         //nav bar
         NavBar navBar = new NavBar();
         this.setLeft(navBar);
@@ -34,7 +36,6 @@ public class HomePane extends BorderPane {
         menu.setPreserveRatio(true);
         menu.setPickOnBounds(true);
         this.setTop(menu);
-        // Mouser on hover
         menu.setOnMouseEntered(e -> navBar.setVisible(true));
         navBar.setOnMouseExited(e -> {
             if (!menu.isHover()) {
@@ -47,29 +48,43 @@ public class HomePane extends BorderPane {
         calendar.setPrefSize(400, 400);
         calendar.setMaxSize(400, 400);
 
-        // Wrap calendar to prevent stretching
         VBox calendarContainer = new VBox(calendar);
         calendarContainer.setAlignment(Pos.BOTTOM_RIGHT);
         calendarContainer.setPadding(new Insets(20));
         calendarContainer.setPrefSize(430, 430);
         calendarContainer.setMaxSize(430, 430);
 
-        // Overlay using StackPane
         StackPane calendarOverlay = new StackPane(calendarContainer);
         StackPane.setAlignment(calendarContainer, Pos.BOTTOM_RIGHT);
         calendarOverlay.setPickOnBounds(false);
 
-        // Center = your dashboard + calendar overlay
-        StackPane layeredCenter = new StackPane(contentGrid, calendarOverlay);
+        // Center = dashboard + calendar
+        StackPane layeredCenter = new StackPane(contentGrid);
         this.setCenter(layeredCenter);
 
-//        StackPane rootOverlay = new StackPane();
-//        AssignmentChecklistOverlay checklist = new AssignmentChecklistOverlay(rootOverlay);
-//        rootOverlay.getChildren().add(checklist);
-//        rootOverlay.setVisible(false);
-        //Causes Error
 
+        // Sample Data
+        List<String> past = List.of("Math HW", "JavaFX Project");
+        List<String> today = List.of("Study for Test", "Lab Assignment");
+        List<String> upcoming = List.of("Final Exam", "Presentation");
 
+        AssignmentChecklistOverlay pastCard = new AssignmentChecklistOverlay("Past Due", past);
+        AssignmentChecklistOverlay todayCard = new AssignmentChecklistOverlay("Today", today);
+        AssignmentChecklistOverlay upcomingCard = new AssignmentChecklistOverlay("Upcoming", upcoming);
+
+        // Positions
+        pastCard.setTranslateX(-210);     // LEFT TOP
+        pastCard.setTranslateY(-180);
+
+        todayCard.setTranslateX(-210);    // LEFT BOTTOM
+        todayCard.setTranslateY(80);
+
+        upcomingCard.setTranslateX(250);  // ABOVE CALENDAR
+        upcomingCard.setTranslateY(-180);
+
+        layeredCenter.getChildren().addAll(pastCard, todayCard, upcomingCard);
+
+        // Calendar over the Assignment overlay
+        layeredCenter.getChildren().add(calendarOverlay);
     }
-
 }
