@@ -4,9 +4,11 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.example.studytracker.Database.Database;
+import org.example.studytracker.POJO.Task;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.Panes.Login;
 import org.example.studytracker.Panes.SettingsPane;
+import org.example.studytracker.Panes.TasksPane;
 
 import java.io.IOException;
 
@@ -22,7 +24,7 @@ public class HelloApplication extends Application {
 
        try {
 
-           Login login = new Login();
+           SettingsPane login = new SettingsPane();
 //           SettingsPane settingsPane = new SettingsPane();
 
            Database.getInstance();
