@@ -119,7 +119,7 @@ public class Login extends BorderPane {
             System.out.println("Successfully Logged In");
             //track logged in user
             SessionManager.login(user);
-//            HelloApplication.user = user;
+            HelloApplication.user = user;
 
             HelloApplication.mainStage.setScene(new HomeScene());
         }

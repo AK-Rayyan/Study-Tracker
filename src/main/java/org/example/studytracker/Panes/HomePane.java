@@ -1,13 +1,20 @@
 package org.example.studytracker.Panes;
 
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import org.example.studytracker.HelloApplication;
+import org.example.studytracker.POJO.User;
+import org.example.studytracker.Scenes.HomeScene;
+import org.example.studytracker.Scenes.TasksScene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
 import org.example.studytracker.Helpers.ControlCenter;
-import org.example.studytracker.NavBar;
-import org.example.studytracker.Scenes.TasksScene;
+import org.example.studytracker.Helpers.NavBar;
 
 public class HomePane extends BorderPane {
 
@@ -28,6 +35,8 @@ public class HomePane extends BorderPane {
 
         // Control center (right side)
         ControlCenter controlCenter = new ControlCenter();
+
+//        HelloApplication.mainStage.setScene(new TasksScene());
 
         // Top bar layout
         BorderPane topBar = new BorderPane();
