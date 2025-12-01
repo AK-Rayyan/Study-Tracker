@@ -132,9 +132,9 @@ public class SignUpPane extends BorderPane {
 
         });
 
-        this.setOnKeyPressed(e->{
-            if (e.getCode() == KeyCode.ESCAPE) {
-                HelloApplication.mainStage.setScene(new Scene(new Login(),1024, 768));
+        this.setOnKeyPressed(e -> {
+            if(e.getCode() == KeyCode.ESCAPE) {
+                HelloApplication.mainStage.setScene(new Scene(new Login(), 1024, 768));
             }
         });
 

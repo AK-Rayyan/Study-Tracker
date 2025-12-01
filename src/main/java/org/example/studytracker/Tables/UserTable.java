@@ -58,7 +58,7 @@ public class UserTable implements UserDAO {
                 );
                 return user;
             }
-        } catch (Exception e ) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
 
@@ -79,7 +79,7 @@ public class UserTable implements UserDAO {
             System.out.println("User Created");
         } catch (SQLException e) {
             success = false;
-            AlertHelper.showWarning("DUPLICATE ACCOUNT","Account already exists... Please sign in");
+            AlertHelper.showWarning("DUPLICATE ACCOUNT", "Account already exists... Please sign in");
         }
 
         if (success) {
@@ -88,9 +88,22 @@ public class UserTable implements UserDAO {
     }
 
     @Override
-    public void deleteUser() {}
+    public void deleteUser() {
+    }
 
-    @Override
-    public void updateUser() {}
+    public void updateUser(User user) {
+        String query = "UPDATE " + TABLE_USER + " SET " +
+                USER_COLUMN_USERNAME + " = '" + user.getUsername() + "', " +
+                USER_COLUMN_EMAIL + " = '" + user.getEmail() + "', " +
+                USER_COLUMN_PASSWORD + " = '" + user.getPassword() + "' " +
+                "WHERE " + USER_COLUMN_ID + " = " + user.getId();
 
+        try {
+            db.getConnection().createStatement().executeUpdate(query);
+            System.out.println("User updated!");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
 }

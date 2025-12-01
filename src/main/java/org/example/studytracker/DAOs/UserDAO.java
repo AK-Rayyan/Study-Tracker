@@ -8,6 +8,6 @@ public interface UserDAO {
     public ArrayList<User> getAllUsers();
     public User getUser(String username);
     public void addUser(User user);
-    public void updateUser();
+    public void updateUser(User user);
     public void deleteUser();
 }
