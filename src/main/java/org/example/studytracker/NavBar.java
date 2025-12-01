@@ -2,15 +2,12 @@ package org.example.studytracker;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import org.example.studytracker.Helpers.SceneHelper;
 import org.example.studytracker.Scenes.HomeScene;
-import org.example.studytracker.Scenes.TasksScene;
 
 public class NavBar extends VBox {
 
