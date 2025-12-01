@@ -2,9 +2,11 @@ package org.example.studytracker.Panes;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -128,6 +130,12 @@ public class SignUpPane extends BorderPane {
                 }
             }
 
+        });
+
+        this.setOnKeyPressed(e->{
+            if (e.getCode() == KeyCode.ESCAPE) {
+                HelloApplication.mainStage.setScene(new Scene(new Login(),1024, 768));
+            }
         });
 
     }
