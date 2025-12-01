@@ -3,6 +3,7 @@ package org.example.studytracker.Tables;
 import org.example.studytracker.DAOs.TaskDAO;
 import org.example.studytracker.Database.Database;
 import org.example.studytracker.Helpers.AlertHelper;
+import org.example.studytracker.POJO.Category;
 import org.example.studytracker.POJO.Task;
 import org.example.studytracker.POJO.User;
 
@@ -34,12 +35,13 @@ public class TaskTable implements TaskDAO {
                         resultSet.getInt(TASK_COLUMN_ID),
                         resultSet.getInt(TASK_COLUMN_USER_ID),
                         resultSet.getInt(TASK_COLUMN_CATEGORY_ID),
-                        resultSet.getString(TASK_COLUMN_COURSE_ID),
+                        resultSet.getInt(TASK_COLUMN_COURSE_ID),
                         resultSet.getString(TASK_COLUMN_NAME),
-                        resultSet.getDate(TASK_COLUMN_DUE_DATE),
+                        resultSet.getDate(TASK_COLUMN_DUE_DATE).toLocalDate(),
                         resultSet.getInt(TASK_COLUMN_PRIORITY_ID),
-                        resultSet.getBoolean(TASK_COLUMN_STATUS),
-                        resultSet.getInt(TASK_COLUMN_WEIGHT)
+                        resultSet.getString(TASK_COLUMN_STATUS),
+                        resultSet.getInt(TASK_COLUMN_WEIGHT),
+                        resultSet.getString(TASK_COLUMN_EVALUATION)
                 ));
             }
         } catch (Exception e) {
@@ -50,10 +52,38 @@ public class TaskTable implements TaskDAO {
     }
 
     @Override
+    public Task getTask(int taskId) {
+        String query = "SELECT * FROM " + TABLE_TASK + " WHERE " + TASK_COLUMN_ID + " = '" + taskId + "'";
+
+        try {
+            Statement getTask = db.getConnection().createStatement();
+            ResultSet resultSet = getTask.executeQuery(query);
+            if (resultSet.next()) {
+                Task task = new Task(
+                        resultSet.getInt(TASK_COLUMN_ID),
+                        resultSet.getInt(TASK_COLUMN_USER_ID),
+                        resultSet.getInt(TASK_COLUMN_CATEGORY_ID),
+                        resultSet.getInt(TASK_COLUMN_COURSE_ID),
+                        resultSet.getString(TASK_COLUMN_NAME),
+                        resultSet.getDate(TASK_COLUMN_DUE_DATE).toLocalDate(),
+                        resultSet.getInt(TASK_COLUMN_PRIORITY_ID),
+                        resultSet.getString(TASK_COLUMN_STATUS),
+                        resultSet.getInt(TASK_COLUMN_WEIGHT),
+                        resultSet.getString(TASK_COLUMN_EVALUATION)
+                );
+                return task;
+            }
+        } catch (Exception e ) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
     public void addTask(Task task) {
-        String query = "REPLACE INTO " + TABLE_TASK +
-                "(" +  TASK_COLUMN_USER_ID +  ", " + TASK_COLUMN_NAME + ", " + TASK_COLUMN_CATEGORY_ID + ", " + TASK_COLUMN_COURSE_ID + ", " + TASK_COLUMN_DUE_DATE + ", " + TASK_COLUMN_PRIORITY_ID + ", " + TASK_COLUMN_STATUS + ", " + TASK_COLUMN_WEIGHT + ") VALUES (" +
-                task.getUserID() + ", '" + task.getTaskName() + "', " + task.getCategoryID() + ", '" + task.getCourseID() + "', '" + task.getDueDate() + "', " + task.getPriorityId() + ", '" + (task.isStatus() ? "COMPLETE" : "INCOMPLETE") + "', " + task.getWeight() + ")";
+        String query = "INSERT INTO " + TABLE_TASK +
+                "(" +  TASK_COLUMN_USER_ID +  ", " + TASK_COLUMN_NAME + ", " + TASK_COLUMN_CATEGORY_ID + ", " + TASK_COLUMN_COURSE_ID + ", " + TASK_COLUMN_DUE_DATE + ", " + TASK_COLUMN_PRIORITY_ID  + ", " + TASK_COLUMN_WEIGHT + ") VALUES (" +
+                task.getUserID() + ", '" + task.getTaskName() + "', " + task.getCategoryID() + ", " + task.getCourseID() + ", '" + task.getDueDate() + "', " + task.getPriorityId()  + ", " + task.getWeight() + ")";
 
         try {
             db.getConnection().createStatement().execute(query);
@@ -64,16 +94,37 @@ public class TaskTable implements TaskDAO {
     }
 
     @Override
-    public void deleteTask(Task task) {
-
-        String query = "DELETE FROM " + TABLE_TASK +
-                " WHERE " + TASK_COLUMN_ID + " = " + task.getTaskID();
+    public void updateTask(Task task) {
+        String query = "UPDATE " + TABLE_TASK + " SET " +
+                TASK_COLUMN_NAME + " = '" + task.getTaskName() + "', " +
+                TASK_COLUMN_CATEGORY_ID + " = " + task.getCategoryID() + ", " +
+                TASK_COLUMN_COURSE_ID + " = " + task.getCourseID() + ", " +
+                TASK_COLUMN_DUE_DATE + " = '" + task.getDueDate() + "', " +
+                TASK_COLUMN_PRIORITY_ID + " = " + task.getPriorityId() + ", " +
+                TASK_COLUMN_STATUS + " = '" + task.getStatus() + "', " +
+                TASK_COLUMN_WEIGHT + " = " + task.getWeight() + ", " +
+                TASK_COLUMN_EVALUATION + " = '" + task.getEvaluation() + "' " +
+                "WHERE " + TASK_COLUMN_ID + " = " + task.getTaskID();
 
         try {
             db.getConnection().createStatement().execute(query);
-            System.out.println("Task - " + task.getTaskName() + " deleted successfully.");
+            System.out.println("Task Updated");
         } catch (SQLException e) {
-            System.err.println("Error deleting task ID " + task.getTaskID() + ": " + e.getMessage());
+            AlertHelper.showWarning("ERROR", "Could not update task! try again.");
+        }
+    }
+
+    @Override
+    public void deleteTask(int taskId) {
+
+        String query = "DELETE FROM " + TABLE_TASK +
+                " WHERE " + TASK_COLUMN_ID + " = " + taskId;
+
+        try {
+            db.getConnection().createStatement().execute(query);
+            System.out.println("Task - " + taskId + " deleted successfully.");
+        } catch (SQLException e) {
+            System.err.println("Error deleting task ID " + taskId + ": " + e.getMessage());
         }
     }
 }

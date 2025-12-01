@@ -49,4 +49,24 @@ public class CategoryTable implements CategoryDAO {
         }
         return null;
     }
+
+    @Override
+    public Category getCategory(int catId) {
+        String query = "SELECT * FROM " + TABLE_CATEGORY + " WHERE " + CATEGORY_COLUMN_ID + " = '" + catId + "'";
+
+        try {
+            Statement getCategory = db.getConnection().createStatement();
+            ResultSet resultSet = getCategory.executeQuery(query);
+            if (resultSet.next()) {
+                Category cat = new Category(
+                        resultSet.getInt(CATEGORY_COLUMN_ID),
+                        resultSet.getString(CATEGORY_COLUMN_NAME)
+                );
+                return cat;
+            }
+        } catch (Exception e ) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }

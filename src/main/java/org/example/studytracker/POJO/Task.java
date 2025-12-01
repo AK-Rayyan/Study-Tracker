@@ -5,21 +5,29 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import org.example.studytracker.Panes.TasksPane;
+import org.example.studytracker.Tables.CategoryTable;
+import org.example.studytracker.Tables.CourseTable;
+import org.example.studytracker.Tables.PriorityTable;
+import org.example.studytracker.Tables.TaskTable;
+import org.example.studytracker.TaskEditOverlay;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 public class Task extends VBox {
     private int taskID;
     private int userID;
     private int categoryID;
-    private String courseID;
+    private int courseID;
     private String taskName;
-    private Date dueDate;
+    private LocalDate dueDate;
     private int priorityId;
-    private boolean status;
+    private String status = "INCOMPLETE";
     private int weight;
+    private String evaluation = "UNGRADED";
+    public Button delete = new Button("x");
 
-    public Task(int taskID, int userID, int categoryID, String courseID, String taskName, Date dueDate, int priorityId, boolean status, int weight) {
+
+    public Task(int taskID, int userID, int categoryID, int courseID, String taskName, LocalDate dueDate, int priorityId, String status, int weight, String evaluation) {
         this.taskID = taskID;
         this.userID = userID;
         this.categoryID = categoryID;
@@ -29,44 +37,66 @@ public class Task extends VBox {
         this.priorityId = priorityId;
         this.status = status;
         this.weight = weight;
+        this.evaluation = evaluation;
     }
 
-    public Task(int userID, int categoryID, String courseID, String taskName, Date dueDate, int priorityId, boolean status, int weight) {
+    public Task(int userID, int categoryID, int courseID, String taskName, LocalDate dueDate, int priorityId, int weight) {
         this.userID = userID;
         this.categoryID = categoryID;
         this.courseID = courseID;
         this.taskName = taskName;
         this.dueDate = dueDate;
         this.priorityId = priorityId;
-        this.status = status;
+        this.status = "INCOMPLETE";
         this.weight = weight;
+        this.evaluation = "UNGRADED";
+    }
 
-        setPadding(new Insets(20));
-        setSpacing(20);
-        setPrefSize(200, 150);
-        setStyle("-fx-background-color: khaki; -fx-background-radius: 15;"
+    public void createCard() {
+
+        this.setPadding(new Insets(20));
+        this.setSpacing(20);
+        this.setPrefSize(200, 150);
+        this.setStyle("-fx-background-color: khaki; -fx-background-radius: 15;"
                 + "-fx-border-radius: 15; -fx-border-color: black;");
 
 
-        Button deleteButton = new Button("x");
-        deleteButton.setStyle("-fx-font-weight: bold; -fx-font-size: 10; -fx-padding: 2 6 2 6;");
-        VBox.setMargin(deleteButton, new Insets(0, 0, 0, 140));
-        getChildren().add(deleteButton);
+        delete.setStyle("-fx-font-weight: bold; -fx-font-size: 10; -fx-padding: 2 6 2 6;");
+        VBox.setMargin(delete, new Insets(0, 0, 0, 140));
+        this.getChildren().add(delete);
 
         Label taskLabel = new Label(taskName);
-        getChildren().addAll(taskLabel);
+        CategoryTable categoryTable = new CategoryTable();
+        Label categoryLabel = new Label(categoryTable.getCategory(categoryID).getCatName());
+        CourseTable courseTable = new CourseTable();
+        Label courseLabel = new Label(courseTable.getCourse(courseID).getCourseName());
+        Label dueDateLabel = new Label(dueDate.toString());
+        Label weightLabel = new Label(String.valueOf(weight));
 
-        // delete button
-        deleteButton.setOnAction(event -> {
+        this.getChildren().addAll(taskLabel, categoryLabel, courseLabel, dueDateLabel, weightLabel);
+
+        delete.setOnAction(event -> {
+            TaskTable taskTable = new TaskTable();
             TasksPane.cardsDisplay.getChildren().remove(this);
+            taskTable.deleteTask(taskID);
         });
+
 
         // editing button
         setOnMouseClicked(e -> {
-            TasksPane.overlayWrapper.setVisible(true);;
-            System.out.println("Editing Card");
-        });
+            TaskEditOverlay.getNameField().setText(taskName);
+            TaskEditOverlay.getCategoryField().setValue(categoryTable.getCategory(categoryID));
+            TaskEditOverlay.getCourseField().setValue(courseTable.getCourse(courseID));
+            TaskEditOverlay.getDueDateField().setValue(dueDate);
+            TaskEditOverlay.getWeightField().setText(weight + "");
+            PriorityTable priorityTable = new PriorityTable();
+            TaskEditOverlay.getPriorityField().setValue(priorityTable.getPriority(priorityId));
 
+            TasksPane.overlayWrapper.setVisible(true);
+            System.out.println("Editing Card");
+            TaskEditOverlay.function = "update";
+            TaskEditOverlay.editing = this;
+        });
     }
 
     public int getTaskID() {
@@ -90,10 +120,10 @@ public class Task extends VBox {
         this.categoryID = categoryID;
     }
 
-    public String getCourseID() {
+    public int getCourseID() {
         return courseID;
     }
-    public void setCourseID(String courseID) {
+    public void setCourseID(int courseID) {
         this.courseID = courseID;
     }
 
@@ -104,17 +134,17 @@ public class Task extends VBox {
         this.taskName = taskName;
     }
 
-    public Date getDueDate() {
+    public LocalDate getDueDate() {
         return dueDate;
     }
-    public void setDueDate(Date dueDate) {
+    public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
     }
 
-    public boolean isStatus() {
+    public String getStatus() {
         return status;
     }
-    public void setStatus(boolean status) {
+    public void setStatus(String status) {
         this.status = status;
     }
 
@@ -130,5 +160,12 @@ public class Task extends VBox {
     }
     public void setWeight(int weight) {
         this.weight = weight;
+    }
+
+    public String getEvaluation() {
+        return evaluation;
+    }
+    public void setEvaluation(String evaluation) {
+        this.evaluation = evaluation;
     }
 }

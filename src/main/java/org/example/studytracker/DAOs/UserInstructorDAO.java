@@ -10,5 +10,5 @@ import java.util.ArrayList;
 public interface UserInstructorDAO {
     public ArrayList<Instructor> getAllUserInstructors(User user);
     public void addUserInstructor(UserInstructor userInstructor);
-    public void deleteUserInstructor(UserInstructor userInstructor);
+    public void deleteUserInstructor(int userId, int instructorId);
 }

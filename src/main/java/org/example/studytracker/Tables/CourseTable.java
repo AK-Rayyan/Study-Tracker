@@ -55,5 +55,28 @@ public class CourseTable implements CourseDAO {
         return null;
     }
 
+    @Override
+    public Course getCourse(int courseId) {
+        String query = "SELECT * FROM " + TABLE_COURSE +
+                " WHERE " + COURSE_COLUMN_ID + " = " + courseId;
+
+        try {
+            Statement getCourse = db.getConnection().createStatement();
+            ResultSet resultSet = getCourse.executeQuery(query);
+            if (resultSet.next()) {
+                Course course = new Course(
+                        resultSet.getInt(COURSE_COLUMN_ID),
+                        resultSet.getString(COURSE_COLUMN_CODE),
+                        resultSet.getString(COURSE_COLUMN_NAME),
+                        resultSet.getInt(COURSE_COLUMN_INSTRUCTOR_ID)
+                );
+                return course;
+            }
+        } catch (Exception e ) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
 
 }
