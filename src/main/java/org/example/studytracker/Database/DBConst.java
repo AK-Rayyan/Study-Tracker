@@ -172,7 +172,7 @@ public class DBConst {
                     TASK_COLUMN_PRIORITY_ID + " int NOT NULL," +
                     TASK_COLUMN_STATUS + " varchar(20) DEFAULT 'INCOMPLETE'," +
                     TASK_COLUMN_WEIGHT + " int NOT NULL," +
-                    TASK_COLUMN_EVALUATION + " varchar(20) DEFAULT 'UNGRADED'," +
+                    TASK_COLUMN_EVALUATION + " int DEFAULT NULL," +
                     "PRIMARY KEY (" + TASK_COLUMN_ID + ")," +
                     "FOREIGN KEY (" + TASK_COLUMN_USER_ID + ")" +
                         "REFERENCES " + TABLE_USER + "(" + USER_COLUMN_ID + ")," +

@@ -137,7 +137,14 @@ public class TaskEditOverlay extends StackPane {
 
     // Main method
     public TaskEditOverlay(StackPane overlayWrapper, User user) {
+
+        clearAll();
         addNewTask();
+        resetSubmitButtonBinding();
+        resetSubmitButton();
+
+        function = "add";
+        editing = null;
 
         UserCategoryTable userCategoryTable = new UserCategoryTable();
         categoryField.setItems(FXCollections.observableList(userCategoryTable.getAllUserCategories(user)));

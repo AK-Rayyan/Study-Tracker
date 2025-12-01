@@ -49,7 +49,7 @@ public class Task extends VBox {
         this.priorityId = priorityId;
         this.status = "INCOMPLETE";
         this.weight = weight;
-        this.evaluation = "UNGRADED";
+        this.evaluation = null;
     }
 
     public void createCard() {
