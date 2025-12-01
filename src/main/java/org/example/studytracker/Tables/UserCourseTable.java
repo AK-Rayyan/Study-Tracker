@@ -66,11 +66,21 @@ public class UserCourseTable implements UserCourseDAO {
         } catch (SQLException e) {
             AlertHelper.showWarning("DUPLICATE Course","Course already assigned...");
         }
-
     }
 
     @Override
-    public void deleteUserCourses(UserCourse userCourse) {
+    public void deleteUserCourses(int userId, int courseId) {
+
+        String query = "DELETE FROM " + TABLE_USER_COURSE +
+                " WHERE " + USER_COURSE_COLUMN_USER_ID + "= " + userId +
+                " AND " + USER_COURSE_COLUMN_COURSE_ID + "= " + courseId;
+
+        try {
+            db.getConnection().createStatement().execute(query);
+            System.out.println("Course Unassigned");
+        } catch (SQLException e) {
+            AlertHelper.showWarning("Something went wrong","Unable to delete usercourse...");
+        }
 
     }
 }

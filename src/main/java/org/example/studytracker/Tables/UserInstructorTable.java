@@ -66,7 +66,18 @@ public class UserInstructorTable implements UserInstructorDAO {
     }
 
     @Override
-    public void deleteUserInstructor(UserInstructor userInstructor) {
+    public void deleteUserInstructor(int userId, int instructorId) {
+
+        String query = "DELETE FROM " + TABLE_USER_INSTRUCTOR +
+                " WHERE " + USER_INSTRUCTOR_COLUMN_USER_ID + "= " + userId +
+                " AND " + USER_INSTRUCTOR_COLUMN_INSTRUCTOR_ID + "= " + instructorId;
+
+        try {
+            db.getConnection().createStatement().execute(query);
+            System.out.println("Instructor Unassigned");
+        } catch (SQLException e) {
+            AlertHelper.showWarning("Something went wrong","Unable to delete userinstructor...");
+        }
 
     }
 }

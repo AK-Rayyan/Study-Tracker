@@ -27,4 +27,9 @@ public class Priority {
     public void setPriorityLevel(String priorityLevel) {
         this.priorityLevel = priorityLevel;
     }
+
+    @Override
+    public String toString() {
+        return priorityLevel;
+    }
 }

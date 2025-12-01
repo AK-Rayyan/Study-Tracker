@@ -54,6 +54,7 @@ public class UserCategoryTable implements UserCategoryDAO {
 
     @Override
     public void addUserCategory(UserCategory userCategory) {
+
         String query = "INSERT INTO " + TABLE_USER_CATEGORY +
                 "(" + USER_CATEGORY_COLUMN_USER_ID + "," + USER_CATEGORY_COLUMN_CATEGORY_ID + ") VALUES (" +
                 userCategory.getUserId() + "," + userCategory.getCatId() + ");";
@@ -64,10 +65,22 @@ public class UserCategoryTable implements UserCategoryDAO {
         } catch (SQLException e) {
             AlertHelper.showWarning("DUPLICATE UserCategory","UserCategory already assigned...");
         }
+
     }
 
     @Override
-    public void deleteUserCategory(UserCategory userCategory) {
+    public void deleteUserCategory(int userId, int catId) {
+
+        String query = "DELETE FROM " + TABLE_USER_CATEGORY +
+                " WHERE " + USER_CATEGORY_COLUMN_USER_ID + "= " + userId +
+                " AND " + USER_CATEGORY_COLUMN_CATEGORY_ID + "= " + catId;
+
+        try {
+            db.getConnection().createStatement().execute(query);
+            System.out.println("Category Unassigned");
+        } catch (SQLException e) {
+            AlertHelper.showWarning("Something went wrong","Unable to delete usercategory...");
+        }
 
     }
 }

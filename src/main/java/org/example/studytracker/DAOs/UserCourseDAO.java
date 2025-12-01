@@ -7,5 +7,5 @@ import java.util.ArrayList;
 public interface UserCourseDAO {
     public ArrayList<Course> getAllUserCourses(User user);
     public void addUserCourse(UserCourse userCourse);
-    public void deleteUserCourses(UserCourse userCourse);
+    public void deleteUserCourses(int userId, int courseId);
 }

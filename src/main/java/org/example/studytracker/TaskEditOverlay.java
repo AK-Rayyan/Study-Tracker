@@ -8,11 +8,12 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.layout.Priority;
 import javafx.scene.paint.Color;
 import org.example.studytracker.POJO.*;
+import org.example.studytracker.POJO.Priority;
 import org.example.studytracker.Panes.TasksPane;
 import org.example.studytracker.Tables.*;
+
 
 public class TaskEditOverlay extends StackPane {
 
@@ -26,16 +27,24 @@ public class TaskEditOverlay extends StackPane {
 
     private static Label categoryLabel = new Label("Category: ");
     private static ComboBox<Category> categoryField = new ComboBox<>();
+    private static Button deleteCategoryButton = new Button("x");
 
     private static Label courseLabel = new Label("Course: ");
     private static ComboBox<Course> courseField = new ComboBox<>();
+    private static Button deleteCourseButton = new Button("x");
 
     private static Label dueDateLabel = new Label("Due Date: ");
     private static DatePicker dueDateField = new DatePicker();
 
+    private static Label weightLabel = new Label("Weight: ");
+    private static TextField weightField = new TextField();
+
+    private static Label priorityLabel = new Label("Priority: ");
+    private static ComboBox<Priority> priorityField = new ComboBox<>();
+
     private static GridPane formGrid = new GridPane();
 
-    private static Button submit = new Button("save");
+    public static Button submit = new Button("save");
 
     private static TextField newCategoryField = new TextField();
     private static Label newCategoryLabel = new Label("New Category: ");
@@ -48,9 +57,13 @@ public class TaskEditOverlay extends StackPane {
 
     private static ComboBox<Instructor> courseInstructorField = new ComboBox<>();
     private static Label courseInstructorLabel = new Label("Instructor: ");
+    private static Button deleteInstructorButton = new Button("x");
 
     private static TextField newInstructorField = new TextField();
     private static Label newInstructorLabel = new Label("New Instructor: ");
+
+    public static String function = new String("add");
+    public static Task editing;
 
 
     static {
@@ -65,13 +78,15 @@ public class TaskEditOverlay extends StackPane {
         newCourseNameLabel.setTextFill(Color.WHITE);
         courseInstructorLabel.setTextFill(Color.WHITE);
         newInstructorLabel.setTextFill(Color.WHITE);
+        weightLabel.setTextFill(Color.WHITE);
+        priorityLabel.setTextFill(Color.WHITE);
 
         nameField.setMaxWidth(100);
         categoryField.setMaxWidth(100);
         courseField.setMaxWidth(100);
         dueDateField.setMaxWidth(100);
+        priorityField.setMaxWidth(100);
         newCategoryField.setMaxWidth(100);
-
         newInstructorField.setMaxWidth(100);
 
         formGrid.setPadding(new Insets(0, 30, 0, 30));
@@ -81,8 +96,6 @@ public class TaskEditOverlay extends StackPane {
 
         ColumnConstraints col1 = new ColumnConstraints();
         ColumnConstraints col2 = new ColumnConstraints();
-        col1.setHgrow(Priority.NEVER);
-        col2.setHgrow(Priority.ALWAYS);
         col1.setMaxWidth(90);
         col2.setMaxWidth(100);
 
@@ -99,34 +112,30 @@ public class TaskEditOverlay extends StackPane {
 
         formGrid.add(categoryLabel, 0, 1);
         formGrid.add(categoryField, 1, 1);
+        formGrid.add(deleteCategoryButton, 2, 1);
+        deleteCategoryButton.setVisible(false);
 
         formGrid.add(courseLabel, 0, 2);
         formGrid.add(courseField, 1, 2);
+        formGrid.add(deleteCourseButton, 2, 2);
+        deleteCourseButton.setVisible(false);
 
         formGrid.add(dueDateLabel, 0, 3);
         formGrid.add(dueDateField, 1, 3);
+
+        formGrid.add(weightLabel, 0, 4);
+        formGrid.add(weightField, 1, 4);
+
+        formGrid.add(priorityLabel, 0, 5);
+        formGrid.add(priorityField, 1, 5);
+
         dueDateField.setEditable(false);
         dueDateField.setPromptText("Use -->");
-
-
-        //disable if any empty
-        submit.disableProperty().bind(
-                                nameField.textProperty().isEmpty()
-                                .or(categoryField.valueProperty().isNull())
-                                .or(courseField.valueProperty().isNull()
-                                .or(dueDateField.valueProperty().isNull()))
-        );
-
-        submit.setOnAction(e -> {
-            TasksPane.addNewTask();
-        });
     }
-
 
 
     // Main method
     public TaskEditOverlay(StackPane overlayWrapper, User user) {
-
         addNewTask();
 
         UserCategoryTable userCategoryTable = new UserCategoryTable();
@@ -134,7 +143,6 @@ public class TaskEditOverlay extends StackPane {
         categoryField.setVisibleRowCount(5);
 
         categoryField.getItems().add(new Category(-1, "+ Add new category"));
-        //Add new Category
         categoryField.valueProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null && newVal.getCatId() == -1) {
                 // Clear existing fields
@@ -149,13 +157,13 @@ public class TaskEditOverlay extends StackPane {
                         newCategoryField.textProperty().isEmpty()
                 );
 
+
                 // Add Category Button
                 submit.setOnAction(e -> {
                     System.out.println("added new category");
                     CategoryTable categoryTable = new CategoryTable();
                     Category newCategory = new Category(newCategoryField.getText());
                     categoryTable.addCategory(newCategory);
-                    System.out.println(categoryTable.getCategory(newCategoryField.getText()).getCatId());
 
                     userCategoryTable.addUserCategory((new UserCategory(user.getId(), categoryTable.getCategory(newCategoryField.getText()).getCatId())));
                     categoryField.getSelectionModel().clearSelection();
@@ -164,8 +172,24 @@ public class TaskEditOverlay extends StackPane {
                     categoryField.getItems().addAll(userCategoryTable.getAllUserCategories(user));
                     categoryField.getItems().add(new Category(-1, "+ Add new category"));
 
+                    newCategoryField.setText("");
+                    resetSubmitButtonBinding();
                     addNewTask();
                 });
+            } else {
+
+                deleteCategoryButton.setVisible(true);
+
+                deleteCategoryButton.setOnAction(e -> {
+                    userCategoryTable.deleteUserCategory(user.getId() , categoryField.getValue().getCatId());
+
+                    categoryField.getSelectionModel().clearSelection();
+                    categoryField.getItems().clear();
+                    categoryField.getItems().addAll(userCategoryTable.getAllUserCategories(user));
+                    categoryField.getItems().add(new Category(-1, "+ Add new category"));
+                    deleteCategoryButton.setVisible(false);
+                });
+
             }
         });
 
@@ -175,8 +199,8 @@ public class TaskEditOverlay extends StackPane {
         courseField.setVisibleRowCount(5);
 
         courseField.getItems().add(new Course(-1, "+ Add new course","-1",-1));
-        //Add New Course
         courseField.valueProperty().addListener((obs, oldVal, newVal) -> {
+
             if (newVal != null && newVal.getCourseId() == -1) {
                 // Clear existing fields
                 formGrid.getChildren().clear();
@@ -190,6 +214,8 @@ public class TaskEditOverlay extends StackPane {
 
                 formGrid.add(courseInstructorLabel, 0, 2);
                 formGrid.add(courseInstructorField, 1, 2);
+                formGrid.add(deleteInstructorButton, 2, 2);
+                deleteInstructorButton.setVisible(false);
 
                 UserInstructorTable userInstructorTable = new UserInstructorTable();
                 courseInstructorField.setItems(FXCollections.observableList(userInstructorTable.getAllUserInstructors(user)));
@@ -211,6 +237,7 @@ public class TaskEditOverlay extends StackPane {
                                 newInstructorField.textProperty().isEmpty()
                         );
 
+
                         // Adds New Instructor
                         submit.setOnAction(e -> {
                             System.out.println("added new Instructor");
@@ -221,12 +248,43 @@ public class TaskEditOverlay extends StackPane {
                             instructorTable.addInstructor(newInstructor);
 
                             userInstructorTable.addUserInstructor(new UserInstructor(user.getId(), instructorTable.getInstructor(newInstructorField.getText()).getId()));
+                            newInstructorField.setText("");
+
+
+                            formGrid.getChildren().clear();
 
                             courseInstructorField.getSelectionModel().clearSelection();
                             courseInstructorField.getItems().clear();
                             courseInstructorField.getItems().addAll(userInstructorTable.getAllUserInstructors(user));
                             courseInstructorField.getItems().add(new Instructor(-1, "+ Add New Instructor"));
-                            addNewTask();
+                            formGrid.add(newCourseCodeLabel, 0, 0);
+                            formGrid.add(newCourseCodeField, 1, 0);
+
+                            formGrid.add(newCourseNameLabel, 0, 1);
+                            formGrid.add(newCourseNameField, 1, 1);
+
+                            formGrid.add(courseInstructorLabel, 0, 2);
+                            formGrid.add(courseInstructorField, 1, 2);
+
+                            courseInstructorField.setItems(FXCollections.observableList(userInstructorTable.getAllUserInstructors(user)));
+                            courseInstructorField.setVisibleRowCount(5);
+                            courseInstructorField.getItems().add(new Instructor(-1, "+ Add New Instructor"));
+
+                            resetSubmitButtonBinding();
+                        });
+                    } else {
+
+                        deleteInstructorButton.setVisible(true);
+
+                        deleteInstructorButton.setOnAction(e -> {
+                            userInstructorTable.deleteUserInstructor(user.getId() , courseInstructorField.getValue().getId());
+
+                            courseInstructorField.getSelectionModel().clearSelection();
+                            courseInstructorField.getItems().clear();
+                            courseInstructorField.getItems().addAll(userInstructorTable.getAllUserInstructors(user));
+                            courseInstructorField.getItems().add(new Instructor(-1, "+ Add New Instructor"));
+
+                            deleteInstructorButton.setVisible(false);
                         });
                     }
                 });
@@ -245,23 +303,42 @@ public class TaskEditOverlay extends StackPane {
                     courseField.getSelectionModel().clearSelection();
 
                     CourseTable courseTable = new CourseTable();
-                    System.out.println("before course");
                     Course newCourse = new Course(newCourseCodeField.getText(), newCourseNameField.getText(), courseInstructorField.getValue().getId());
                     courseTable.addCourse(newCourse);
-
-                    System.out.println("before user course");
                     userCourseTable.addUserCourse(new UserCourse(user.getId(), courseTable.getCourse(newCourseCodeField.getText(), courseInstructorField.getValue().getId()).getCourseId()));
-                    System.out.println(courseTable.getCourse(newCourseCodeField.getText(), courseInstructorField.getValue().getId()).getCourseId());
 
+                    newCourseCodeField.setText("");
+                    newCourseNameField.setText("");
+                    courseInstructorField.setValue(null);
                     courseField.getSelectionModel().clearSelection();
                     courseField.getItems().clear();
                     courseField.getItems().addAll(userCourseTable.getAllUserCourses(user));
                     courseField.getItems().add(new Course(-1, "+ Add new course","-1",-1));
                     addNewTask();
+                    resetSubmitButtonBinding();
                 });
+            } else {
+
+                deleteCourseButton.setVisible(true);
+
+                deleteCourseButton.setOnAction(e -> {
+                    System.out.println("button clicked");
+                    userCourseTable.deleteUserCourses(user.getId() , courseField.getValue().getCourseId());
+
+                    courseField.getSelectionModel().clearSelection();
+                    courseField.getItems().clear();
+                    courseField.getItems().addAll(userCourseTable.getAllUserCourses(user));
+                    courseField.getItems().add(new Course(-1, "+ Add new course","-1",-1));
+                    deleteCourseButton.setVisible(false);
+                });
+
+
             }
         });
 
+        PriorityTable priorityTable = new PriorityTable();
+        priorityField.setItems(FXCollections.observableList(priorityTable.getAllPriorities()));
+        priorityField.setVisibleRowCount(5);
 
         vBox.getChildren().addAll(title, formGrid, submit);
         vBox.setAlignment(Pos.TOP_CENTER);
@@ -272,12 +349,100 @@ public class TaskEditOverlay extends StackPane {
         StackPane.setAlignment(close, Pos.TOP_RIGHT);
 
         this.setStyle("-fx-background-color: #333333; -fx-background-radius: 17;" + "-fx-border-radius: 15; -fx-border-color: black; -fx-border-width: 2;");
-        this.setMaxSize(400, 300);
+        this.setMaxSize(400, 400);
         this.getChildren().addAll(vBox, close);
 
         close.setOnMouseClicked(e -> {
             overlayWrapper.setVisible(false);
+
+            clearAll();
             addNewTask();
+            resetSubmitButtonBinding();
+
+            function = "add";
+            editing = null;
         });
+
+        //disable if any empty
+        resetSubmitButtonBinding();
+
+        submit.setOnAction(e -> {
+
+            TaskTable taskTable = new TaskTable();
+
+            if (function.equals("update")) {
+
+                editing.setCategoryID(categoryField.getValue().getCatId());
+                editing.setCourseID(courseField.getValue().getCourseId());
+                editing.setTaskName(nameField.getText());
+                editing.setDueDate(dueDateField.getValue());
+                editing.setPriorityId(priorityField.getValue().getPriorityId());
+                editing.setWeight(Integer.parseInt(weightField.getText()));
+                taskTable.updateTask(editing);
+                TasksPane.displayAllTask();
+                function = "add";
+                editing = null;
+            } else {
+                Task task = new Task(user.getId(), categoryField.getValue().getCatId(), courseField.getValue().getCourseId(), nameField.getText(), dueDateField.getValue(), priorityField.getValue().getPriorityId(), Integer.parseInt(weightField.getText()));
+                taskTable.addTask(task);
+                TasksPane.displayAllTask();
+            }
+
+            clearAll();
+        });
+    }
+
+    public static void clearAll() {
+        nameField.clear();
+
+        categoryField.setValue(null);
+        newCategoryField.clear();
+
+        courseField.setValue(null);
+        newCourseNameField.clear();
+        newCourseCodeField.clear();
+        courseInstructorField.setValue(null);
+
+        newInstructorField.clear();
+
+        dueDateField.setValue(null);
+        weightField.clear();
+        priorityField.setValue(null);
+
+        deleteCourseButton.setVisible(false);
+        deleteCategoryButton.setVisible(false);
+    }
+
+    public static void resetSubmitButtonBinding() {
+        submit.disableProperty().unbind();
+
+        submit.disableProperty().bind(
+                nameField.textProperty().isEmpty()
+                        .or(categoryField.valueProperty().isNull())
+                        .or(courseField.valueProperty().isNull())
+                        .or(dueDateField.valueProperty().isNull())
+                        .or(weightField.textProperty().isEmpty())
+                        .or(priorityField.valueProperty().isNull())
+                        .or(weightField.textProperty().isEmpty())
+        );
+    }
+
+    public static TextField getNameField() {
+        return nameField;
+    }
+    public static ComboBox<Category> getCategoryField() {
+        return categoryField;
+    }
+    public static ComboBox<Course> getCourseField() {
+        return courseField;
+    }
+    public static DatePicker getDueDateField() {
+        return dueDateField;
+    }
+    public static TextField getWeightField() {
+        return weightField;
+    }
+    public static ComboBox<Priority> getPriorityField() {
+        return priorityField;
     }
 }

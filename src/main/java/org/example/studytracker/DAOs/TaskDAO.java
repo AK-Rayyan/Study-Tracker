@@ -10,6 +10,8 @@ import java.util.ArrayList;
 public interface TaskDAO {
 
     ArrayList<Task> getAllTasks(User user);
+    public Task getTask(int taskId);
     public void addTask(Task task);
-    public void deleteTask(Task task);
+    public void updateTask(Task task);
+    public void deleteTask(int taskId);
 }
