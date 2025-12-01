@@ -8,6 +8,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import org.example.studytracker.HelloApplication;
+import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.POJO.Priority;
 import org.example.studytracker.POJO.Task;
 import org.example.studytracker.Tables.CategoryTable;
@@ -26,7 +27,7 @@ public class TasksPane extends StackPane {
     private static final Button addCards = new Button("+");
     public static final FlowPane cardsDisplay = new FlowPane(Orientation.HORIZONTAL,20, 20);
     public static final StackPane overlayWrapper = new StackPane();
-    private static TaskEditOverlay taskOverlay = new TaskEditOverlay(overlayWrapper, HelloApplication.user);
+    private static TaskEditOverlay taskOverlay = new TaskEditOverlay(overlayWrapper, SessionManager.getCurrentUser());
 
 
     static {
@@ -77,7 +78,7 @@ public class TasksPane extends StackPane {
         cardsDisplay.getChildren().clear();
 
         TaskTable taskTable = new TaskTable();
-        ArrayList<Task> taskList = taskTable.getAllTasks(HelloApplication.user);
+        ArrayList<Task> taskList = taskTable.getAllTasks(SessionManager.getCurrentUser());
         for (Task task : taskList) {
 
             task.createCard();

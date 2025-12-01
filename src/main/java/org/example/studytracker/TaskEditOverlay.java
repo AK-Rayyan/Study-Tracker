@@ -164,7 +164,6 @@ public class TaskEditOverlay extends StackPane {
                     CategoryTable categoryTable = new CategoryTable();
                     Category newCategory = new Category(newCategoryField.getText());
                     categoryTable.addCategory(newCategory);
-                    System.out.println(categoryTable.getCategory(newCategoryField.getText()).getCatId());
 
                     userCategoryTable.addUserCategory((new UserCategory(user.getId(), categoryTable.getCategory(newCategoryField.getText()).getCatId())));
                     categoryField.getSelectionModel().clearSelection();
@@ -173,9 +172,9 @@ public class TaskEditOverlay extends StackPane {
                     categoryField.getItems().addAll(userCategoryTable.getAllUserCategories(user));
                     categoryField.getItems().add(new Category(-1, "+ Add new category"));
 
+                    newCategoryField.setText("");
                     resetSubmitButtonBinding();
                     addNewTask();
-                    clearAll();
                 });
             } else {
 
@@ -249,6 +248,7 @@ public class TaskEditOverlay extends StackPane {
                             instructorTable.addInstructor(newInstructor);
 
                             userInstructorTable.addUserInstructor(new UserInstructor(user.getId(), instructorTable.getInstructor(newInstructorField.getText()).getId()));
+                            newInstructorField.setText("");
 
 
                             formGrid.getChildren().clear();
@@ -270,7 +270,6 @@ public class TaskEditOverlay extends StackPane {
                             courseInstructorField.setVisibleRowCount(5);
                             courseInstructorField.getItems().add(new Instructor(-1, "+ Add New Instructor"));
 
-                            clearAll();
                             resetSubmitButtonBinding();
                         });
                     } else {
@@ -308,12 +307,14 @@ public class TaskEditOverlay extends StackPane {
                     courseTable.addCourse(newCourse);
                     userCourseTable.addUserCourse(new UserCourse(user.getId(), courseTable.getCourse(newCourseCodeField.getText(), courseInstructorField.getValue().getId()).getCourseId()));
 
+                    newCourseCodeField.setText("");
+                    newCourseNameField.setText("");
+                    courseInstructorField.setValue(null);
                     courseField.getSelectionModel().clearSelection();
                     courseField.getItems().clear();
                     courseField.getItems().addAll(userCourseTable.getAllUserCourses(user));
                     courseField.getItems().add(new Course(-1, "+ Add new course","-1",-1));
                     addNewTask();
-                    clearAll();
                     resetSubmitButtonBinding();
                 });
             } else {
