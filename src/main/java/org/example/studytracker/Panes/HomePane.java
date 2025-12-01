@@ -1,16 +1,20 @@
 package org.example.studytracker.Panes;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import org.example.studytracker.Helpers.ControlCenter;
+import org.example.studytracker.NavBar;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Insets;
 import org.example.studytracker.AssignmentChecklistOverlay;
-import org.example.studytracker.Helpers.NavBar;
+
 
 import java.util.List;
 

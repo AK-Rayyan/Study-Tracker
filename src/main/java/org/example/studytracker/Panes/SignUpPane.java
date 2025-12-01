@@ -2,16 +2,20 @@ package org.example.studytracker.Panes;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
 import org.example.studytracker.POJO.User;
+import org.example.studytracker.POJO.UserCategory;
 import org.example.studytracker.Scenes.HomeScene;
+import org.example.studytracker.Tables.UserCategoryTable;
 import org.example.studytracker.Tables.UserTable;
 
 import java.util.ArrayList;
@@ -114,9 +118,24 @@ public class SignUpPane extends BorderPane {
                 } else {
                     User user = new User(username.getText(), email.getText(), password.getText());
                     userInfo.addUser(user);
+
+                    UserCategoryTable uct = new UserCategoryTable();
+                    for (int i = 0; i <= 6; i++) {
+                        uct.addUserCategory(new UserCategory(userInfo.getUser(username.getText()).getId(), (i+1)));
+                    }
+
+
+
+
                 }
             }
 
+        });
+
+        this.setOnKeyPressed(e -> {
+            if(e.getCode() == KeyCode.ESCAPE) {
+                HelloApplication.mainStage.setScene(new Scene(new Login(), 1024, 768));
+            }
         });
 
     }
