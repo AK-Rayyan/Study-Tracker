@@ -10,7 +10,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import org.example.studytracker.HelloApplication;
-import org.example.studytracker.Helpers.NavBar;
+import org.example.studytracker.NavBar;
 import org.example.studytracker.Helpers.SessionManager;
 
 public class SettingsPane extends BorderPane {

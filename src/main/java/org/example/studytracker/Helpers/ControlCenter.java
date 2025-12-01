@@ -11,6 +11,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Panes.Login;
+import org.example.studytracker.Scenes.SettingsScene;
+import org.example.studytracker.Scenes.TasksScene;
 
 public class ControlCenter extends StackPane {
 
@@ -45,6 +47,10 @@ public class ControlCenter extends StackPane {
             dropdown.setVisible(false);
         });
         logOut.setOnMouseClicked(e -> SessionManager.logout());
+        settings.setOnMouseClicked(e -> {
+            HelloApplication.mainStage.setScene(new SettingsScene());
+
+        });
 
         dropdown.setTranslateY(40); // pushes dropdown below the user image
 

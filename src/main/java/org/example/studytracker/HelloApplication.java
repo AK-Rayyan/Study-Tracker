@@ -24,7 +24,7 @@ public class HelloApplication extends Application {
 
        try {
 
-           SettingsPane login = new SettingsPane();
+           Login login = new Login();
 //           SettingsPane settingsPane = new SettingsPane();
 
            Database.getInstance();
