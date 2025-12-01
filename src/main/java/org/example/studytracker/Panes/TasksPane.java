@@ -58,15 +58,11 @@ public class TasksPane extends StackPane{
         BorderPane topBar = new BorderPane();
         topBar.setPadding(new Insets(10));
         ControlCenter controlCenter = new ControlCenter();
-        ImageView menu = new ImageView(new Image("menu.png"));
         NavBar navBar = new NavBar();
 
-        menu.setFitWidth(35);
-        menu.setPreserveRatio(true);
-        menu.setPickOnBounds(true);
-        topBar.setLeft(menu);
+        topBar.setLeft(navBar);
         topBar.setRight(controlCenter);
-        topBar.setMaxHeight(80);
+        topBar.setMaxHeight(40);
 
         displayAllTask();
 
@@ -74,19 +70,14 @@ public class TasksPane extends StackPane{
 
 
         VBox mainPage = new VBox(20);
-        mainPage.setPadding(new Insets(30));
+        mainPage.setPadding(new Insets(60,30,30,90));
         mainPage.getChildren().addAll(heading, cardsDisplay);
 
-        BorderPane borderPane = new BorderPane();
-        borderPane.setLeft(navBar);
-        borderPane.setStyle("-fx-background-color: gray;");
-        borderPane.setMaxWidth(90);
-        borderPane.setVisible(false);
-
-        menu.setOnMouseClicked(event -> {
-            borderPane.setVisible(!borderPane.isVisible());
-        });
-
+//        BorderPane borderPane = new BorderPane();
+//        borderPane.setLeft(navBar);
+//        borderPane.setStyle("-fx-background-color: gray;");
+//        borderPane.setMaxWidth(90);
+//        borderPane.setVisible(false);
 
 
         ScrollPane scroll = new ScrollPane();
@@ -98,10 +89,13 @@ public class TasksPane extends StackPane{
             overlayWrapper.setVisible(true);
         });
 
-        this.getChildren().addAll(scroll, overlayWrapper, borderPane, topBar);
+        topBar.setPickOnBounds(false);
+
+
+        this.getChildren().addAll(scroll, overlayWrapper, topBar);
 
         StackPane.setAlignment(topBar, Pos.TOP_CENTER);
-        StackPane.setAlignment(borderPane, Pos.CENTER_LEFT);
+        navBar.setAlignment(Pos.TOP_LEFT);
 
     }
 

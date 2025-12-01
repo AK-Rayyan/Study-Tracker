@@ -14,6 +14,7 @@ import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
 import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.POJO.User;
+import org.example.studytracker.Scenes.GraphsScene;
 import org.example.studytracker.Scenes.HomeScene;
 import org.example.studytracker.Scenes.SignUpScene;
 import org.example.studytracker.Tables.UserTable;

@@ -168,4 +168,15 @@ public class Task extends VBox {
     public void setEvaluation(String evaluation) {
         this.evaluation = evaluation;
     }
+
+    public String getCategoryName() {
+        CategoryTable categoryTable = new CategoryTable();
+        return categoryTable.getCategory(categoryID).getCatName();
+    }
+
+    public String getCourseName() {
+        CourseTable courseTable = new CourseTable();
+        return courseTable.getCourse(courseID).getCourseName();
+    }
+
 }

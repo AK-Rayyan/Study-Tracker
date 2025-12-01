@@ -10,6 +10,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import org.example.studytracker.HelloApplication;
+import org.example.studytracker.Helpers.ControlCenter;
 import org.example.studytracker.NavBar;
 import org.example.studytracker.Helpers.SessionManager;
 
@@ -34,8 +35,13 @@ public class SettingsPane extends BorderPane {
         btnLogout.setPrefSize(150,35);
 
 
+        //control center
+        ControlCenter controlCenter = new ControlCenter();
+
+
 
         sidebar.getChildren().addAll(
+                controlCenter,
                 btnSounds,
                 btnUserInfo,
                 btnThemes,
@@ -65,17 +71,7 @@ public class SettingsPane extends BorderPane {
         //nav bar
         NavBar navBar = new NavBar();
         this.setLeft(navBar);
-        navBar.setVisible(false);
-
-        //nav bar button
-        ImageView menu = new ImageView(new Image("menu.png"));
-        menu.setFitWidth(45);
-        menu.setPreserveRatio(true);
-        menu.setPickOnBounds(true);
-        this.setTop(menu);
-        menu.setOnMouseClicked(event -> {
-            navBar.setVisible(!navBar.isVisible());
-        });
+        navBar.setAlignment(Pos.TOP_LEFT);
     }
 
     private void setContent(VBox content, Node node) {

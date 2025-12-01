@@ -37,6 +37,7 @@ public class HelloApplication extends Application {
 //           }
 
            Scene scene = new Scene(login, 1024, 768);
+
            mainStage.setTitle("Lobby");
            mainStage.setFullScreen(false);
            mainStage.setScene(scene);

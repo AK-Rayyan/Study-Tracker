@@ -32,20 +32,14 @@ public class HomePane extends BorderPane {
         //nav bar
         NavBar navBar = new NavBar();
         this.setLeft(navBar);
-        navBar.setVisible(false);
+        navBar.setAlignment(Pos.TOP_LEFT);
 
-        //nav bar button
-        ImageView menu = new ImageView(new Image("menu.png"));
-        menu.setFitWidth(45);
-        menu.setPreserveRatio(true);
-        menu.setPickOnBounds(true);
-        this.setTop(menu);
-        menu.setOnMouseEntered(e -> navBar.setVisible(true));
-        navBar.setOnMouseExited(e -> {
-            if (!menu.isHover()) {
-                navBar.setVisible(false);
-            }
-        });
+        //Control Center
+        ControlCenter controlCenter = new ControlCenter();
+        this.setRight(controlCenter);
+        controlCenter.setAlignment(Pos.TOP_RIGHT);
+
+
 
         // Calendar (bigger size)
         CalendarWidget calendar = new CalendarWidget();
