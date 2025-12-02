@@ -10,11 +10,16 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
+import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.POJO.UserCategory;
 import org.example.studytracker.Scenes.HomeScene;
+import org.example.studytracker.Scenes.LoginScene;
 import org.example.studytracker.Tables.UserCategoryTable;
 import org.example.studytracker.Tables.UserTable;
 
@@ -24,6 +29,8 @@ public class SignUpPane extends BorderPane {
 
     private static GridPane pane = new GridPane();
     private static ArrayList<TextField> fields = new ArrayList<>();
+
+    private static Text title = new Text("Study Tracker");
 
     private static Label userLabel = new Label("Username: ");
     private static TextField username = new TextField();
@@ -44,6 +51,10 @@ public class SignUpPane extends BorderPane {
     private static boolean empty = true;
 
     static {
+
+        title.setFont(Font.font("Arial", FontWeight.BOLD, 60));
+        title.setTextAlignment(TextAlignment.CENTER);
+
         username.setMaxWidth(150);
         email.setMaxWidth(150);
         password.setMaxWidth(150);
@@ -86,12 +97,17 @@ public class SignUpPane extends BorderPane {
         pane.add(errorLabel, 1, 5);
 
         pane.setMaxSize(400, 350);
+        pane.setAlignment(Pos.CENTER);
     }
 
 
     public SignUpPane() {
 
-        setCenter(pane);
+        VBox vbox = new VBox(50);
+        vbox.getChildren().addAll(title, pane);
+        vbox.setAlignment(Pos.CENTER);
+
+        setCenter(vbox);
         UserTable userInfo = new UserTable();
 
         create.setOnAction(e -> {
@@ -119,14 +135,14 @@ public class SignUpPane extends BorderPane {
                     User user = new User(username.getText(), email.getText(), password.getText());
                     userInfo.addUser(user);
 
+                    SessionManager.login(user);
+
                     UserCategoryTable uct = new UserCategoryTable();
                     for (int i = 0; i <= 6; i++) {
                         uct.addUserCategory(new UserCategory(userInfo.getUser(username.getText()).getId(), (i+1)));
                     }
 
-
-
-
+                    System.out.println("User Signed Up");
                 }
             }
 
@@ -134,7 +150,7 @@ public class SignUpPane extends BorderPane {
 
         this.setOnKeyPressed(e -> {
             if(e.getCode() == KeyCode.ESCAPE) {
-                HelloApplication.mainStage.setScene(new Scene(new Login(), 1024, 768));
+                HelloApplication.mainStage.setScene(new LoginScene());
             }
         });
 

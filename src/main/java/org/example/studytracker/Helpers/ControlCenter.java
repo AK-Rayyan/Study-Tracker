@@ -52,7 +52,8 @@ public class ControlCenter extends StackPane {
 
         });
 
-        dropdown.setTranslateY(40); // pushes dropdown below the user image
+        dropdown.setTranslateY(135); // pushes dropdown below the user image
+        dropdown.setAlignment(Pos.TOP_CENTER);
 
 
     }

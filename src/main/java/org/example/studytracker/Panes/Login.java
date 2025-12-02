@@ -15,6 +15,7 @@ import org.example.studytracker.Helpers.AlertHelper;
 import org.example.studytracker.Helpers.SceneHelper;
 import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.POJO.User;
+import org.example.studytracker.Scenes.GraphsScene;
 import org.example.studytracker.Scenes.HomeScene;
 import org.example.studytracker.Scenes.SignUpScene;
 import org.example.studytracker.Tables.UserTable;
@@ -120,9 +121,9 @@ public class Login extends BorderPane {
             System.out.println("Successfully Logged In");
             //track logged in user
             SessionManager.login(user);
-            HelloApplication.user = user;
-
+//            HelloApplication.user = user;
             HelloApplication.mainStage.setScene(SceneHelper.getHomeScene());
+            HelloApplication.mainStage.getScene().getStylesheets().add("styles.css");
         }
     } catch (Exception ex) {
         AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");

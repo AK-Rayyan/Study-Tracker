@@ -1,14 +1,16 @@
 package org.example.studytracker.POJO;
 
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
 import org.example.studytracker.Panes.TasksPane;
-import org.example.studytracker.Tables.CategoryTable;
-import org.example.studytracker.Tables.CourseTable;
-import org.example.studytracker.Tables.PriorityTable;
-import org.example.studytracker.Tables.TaskTable;
+import org.example.studytracker.Tables.*;
 import org.example.studytracker.TaskEditOverlay;
 
 import java.time.LocalDate;
@@ -23,11 +25,11 @@ public class Task extends VBox {
     private int priorityId;
     private String status = "INCOMPLETE";
     private int weight;
-    private String evaluation = "UNGRADED";
+    private Integer evaluation = null;
     public Button delete = new Button("x");
 
 
-    public Task(int taskID, int userID, int categoryID, int courseID, String taskName, LocalDate dueDate, int priorityId, String status, int weight, String evaluation) {
+    public Task(int taskID, int userID, int categoryID, int courseID, String taskName, LocalDate dueDate, int priorityId, String status, int weight, Integer evaluation) {
         this.taskID = taskID;
         this.userID = userID;
         this.categoryID = categoryID;
@@ -49,31 +51,82 @@ public class Task extends VBox {
         this.priorityId = priorityId;
         this.status = "INCOMPLETE";
         this.weight = weight;
-        this.evaluation = "UNGRADED";
+        this.evaluation = null;
     }
 
     public void createCard() {
 
-        this.setPadding(new Insets(20));
+        PriorityTable priorityTable = new PriorityTable();
+        String priority = priorityTable.getPriority(priorityId).getPriorityLevel();
+        String borderColor;
+
+        if (priority.equals("High")) {
+            borderColor = "red";
+        } else if (priority.equals("Medium")) {
+            borderColor = "orange";
+        } else {
+            borderColor = "green";
+        }
+
+        this.setPadding(new Insets(15));
         this.setSpacing(20);
-        this.setPrefSize(200, 150);
-        this.setStyle("-fx-background-color: khaki; -fx-background-radius: 15;"
-                + "-fx-border-radius: 15; -fx-border-color: black;");
+        this.setPrefSize(250, 140);
+        this.setStyle("-fx-background-color: #F8F8F8; -fx-background-radius: 12;"
+                    + "-fx-border-radius: 12; -fx-border-color: "+ borderColor +"; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);");
 
 
-        delete.setStyle("-fx-font-weight: bold; -fx-font-size: 10; -fx-padding: 2 6 2 6;");
-        VBox.setMargin(delete, new Insets(0, 0, 0, 140));
-        this.getChildren().add(delete);
+
+        // Card Header
+        StackPane header = new StackPane();
+        header.setAlignment(Pos.TOP_CENTER);
+
+        delete.setStyle("-fx-font-weight: bold; -fx-font-size: 14; -fx-background-color: transparent; -fx-text-fill: black;");
+        delete.setMaxSize(10, 10);
+        delete.setPadding(new Insets(0, 0, 0, 200));
+        delete.setAlignment(Pos.TOP_RIGHT);
 
         Label taskLabel = new Label(taskName);
-        CategoryTable categoryTable = new CategoryTable();
-        Label categoryLabel = new Label(categoryTable.getCategory(categoryID).getCatName());
-        CourseTable courseTable = new CourseTable();
-        Label courseLabel = new Label(courseTable.getCourse(courseID).getCourseName());
-        Label dueDateLabel = new Label(dueDate.toString());
-        Label weightLabel = new Label(String.valueOf(weight));
+        taskLabel.setAlignment(Pos.TOP_LEFT);
+        taskLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #333333;");
 
-        this.getChildren().addAll(taskLabel, categoryLabel, courseLabel, dueDateLabel, weightLabel);
+        header.getChildren().addAll(delete, taskLabel);
+        // Card Header Ends
+
+
+        // Card Body
+        VBox details = new VBox(5);
+        details.setAlignment(Pos.CENTER_LEFT);
+
+        CategoryTable categoryTable = new CategoryTable();
+        InstructorTable instructorTable = new InstructorTable();
+        Label categoryLabel = new Label("Category: " + categoryTable.getCategory(categoryID).getCatName());
+        categoryLabel.setStyle("-fx-font-size: 11; -fx-text-fill: purple; -fx-font-weight: bold;");
+
+
+        CourseTable courseTable = new CourseTable();
+        Label courseLabel = new Label("Course: " + courseTable.getCourse(courseID).getCourseName() + " - " + instructorTable.getInstructor(courseTable.getCourse(courseID).getInstructorId()).getName());
+        courseLabel.setStyle("-fx-font-size: 11; -fx-text-fill: purple; -fx-font-weight: bold;");
+
+        details.getChildren().addAll(categoryLabel, courseLabel);
+        // Card Body Ends
+
+
+        // Card Footer
+        HBox bottomRow = new HBox(15);
+        bottomRow.setAlignment(Pos.CENTER_LEFT);
+
+        Label dueDateLabel = new Label("Due: " + dueDate.toString());
+        dueDateLabel.setStyle("-fx-font-size: 11; -fx-text-fill: purple; -fx-font-weight: bold;");
+
+        Label weightLabel = new Label("Weight: " + String.valueOf(weight) + "%");
+        weightLabel.setStyle("-fx-font-size: 11; -fx-text-fill: purple; -fx-font-weight: bold;");
+
+        bottomRow.getChildren().addAll(dueDateLabel,weightLabel);
+        // Card Footer Ends
+
+
+        this.setAlignment(Pos.TOP_RIGHT);
+        this.getChildren().addAll(header, details, bottomRow);
 
         delete.setOnAction(event -> {
             TaskTable taskTable = new TaskTable();
@@ -89,7 +142,6 @@ public class Task extends VBox {
             TaskEditOverlay.getCourseField().setValue(courseTable.getCourse(courseID));
             TaskEditOverlay.getDueDateField().setValue(dueDate);
             TaskEditOverlay.getWeightField().setText(weight + "");
-            PriorityTable priorityTable = new PriorityTable();
             TaskEditOverlay.getPriorityField().setValue(priorityTable.getPriority(priorityId));
 
             TasksPane.overlayWrapper.setVisible(true);
@@ -162,10 +214,21 @@ public class Task extends VBox {
         this.weight = weight;
     }
 
-    public String getEvaluation() {
+    public Integer getEvaluation() {
         return evaluation;
     }
-    public void setEvaluation(String evaluation) {
+    public void setEvaluation(Integer evaluation) {
         this.evaluation = evaluation;
     }
+
+    public String getCategoryName() {
+        CategoryTable categoryTable = new CategoryTable();
+        return categoryTable.getCategory(categoryID).getCatName();
+    }
+
+    public String getCourseName() {
+        CourseTable courseTable = new CourseTable();
+        return courseTable.getCourse(courseID).getCourseName();
+    }
+
 }

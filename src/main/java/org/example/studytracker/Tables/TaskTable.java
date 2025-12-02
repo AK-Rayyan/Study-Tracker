@@ -31,6 +31,14 @@ public class TaskTable implements TaskDAO {
             ResultSet resultSet = getTasks.executeQuery(query);
 
             while (resultSet.next()) {
+
+                int evaluationInt = resultSet.getInt(TASK_COLUMN_EVALUATION);
+                Integer evaluation = null;
+
+                if (!resultSet.wasNull()) {
+                    evaluation = evaluationInt;
+                }
+
                 tasks.add(new Task(
                         resultSet.getInt(TASK_COLUMN_ID),
                         resultSet.getInt(TASK_COLUMN_USER_ID),
@@ -41,7 +49,7 @@ public class TaskTable implements TaskDAO {
                         resultSet.getInt(TASK_COLUMN_PRIORITY_ID),
                         resultSet.getString(TASK_COLUMN_STATUS),
                         resultSet.getInt(TASK_COLUMN_WEIGHT),
-                        resultSet.getString(TASK_COLUMN_EVALUATION)
+                        evaluation
                 ));
             }
         } catch (Exception e) {
@@ -69,7 +77,7 @@ public class TaskTable implements TaskDAO {
                         resultSet.getInt(TASK_COLUMN_PRIORITY_ID),
                         resultSet.getString(TASK_COLUMN_STATUS),
                         resultSet.getInt(TASK_COLUMN_WEIGHT),
-                        resultSet.getString(TASK_COLUMN_EVALUATION)
+                        resultSet.getInt(TASK_COLUMN_EVALUATION)
                 );
                 return task;
             }
@@ -95,6 +103,14 @@ public class TaskTable implements TaskDAO {
 
     @Override
     public void updateTask(Task task) {
+
+        String evaluation;
+        if (task.getEvaluation() == null) {
+            evaluation = "NULL";
+        } else {
+            evaluation = String.valueOf(task.getEvaluation());
+        }
+
         String query = "UPDATE " + TABLE_TASK + " SET " +
                 TASK_COLUMN_NAME + " = '" + task.getTaskName() + "', " +
                 TASK_COLUMN_CATEGORY_ID + " = " + task.getCategoryID() + ", " +
@@ -103,7 +119,7 @@ public class TaskTable implements TaskDAO {
                 TASK_COLUMN_PRIORITY_ID + " = " + task.getPriorityId() + ", " +
                 TASK_COLUMN_STATUS + " = '" + task.getStatus() + "', " +
                 TASK_COLUMN_WEIGHT + " = " + task.getWeight() + ", " +
-                TASK_COLUMN_EVALUATION + " = '" + task.getEvaluation() + "' " +
+                TASK_COLUMN_EVALUATION + " = " + evaluation + " " +
                 "WHERE " + TASK_COLUMN_ID + " = " + task.getTaskID();
 
         try {

@@ -8,7 +8,6 @@ public class Category {
         this.catId = catId;
         this.catName = catName;
     }
-
     public Category(String catName) {
         this.catName = catName;
     }

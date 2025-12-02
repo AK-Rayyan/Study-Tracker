@@ -137,7 +137,14 @@ public class TaskEditOverlay extends StackPane {
 
     // Main method
     public TaskEditOverlay(StackPane overlayWrapper, User user) {
+
+        clearAll();
         addNewTask();
+        resetSubmitButtonBinding();
+        resetSubmitButton();
+
+        function = "add";
+        editing = null;
 
         UserCategoryTable userCategoryTable = new UserCategoryTable();
         categoryField.setItems(FXCollections.observableList(userCategoryTable.getAllUserCategories(user)));
@@ -241,11 +248,12 @@ public class TaskEditOverlay extends StackPane {
                                 newInstructorField.textProperty().isEmpty()
                         );
 
-
                         // Adds New Instructor
                         submit.setOnAction(e -> {
                             System.out.println("added new Instructor");
+
                             courseInstructorField.getSelectionModel().clearSelection();
+
 
                             InstructorTable instructorTable = new InstructorTable();
                             Instructor newInstructor = new Instructor(newInstructorField.getText());
