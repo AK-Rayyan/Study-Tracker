@@ -6,4 +6,5 @@ public interface InstructorDAO {
     public void addInstructor(Instructor instructor);
     public Instructor getInstructor(String name);
 
+    Instructor getInstructor(int id);
 }

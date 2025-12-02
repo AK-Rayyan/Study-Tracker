@@ -72,7 +72,6 @@ public class TasksPane extends StackPane{
 
         overlayWrapper.getChildren().addAll(taskOverlay);
 
-
         VBox mainPage = new VBox(20);
         mainPage.setPadding(new Insets(30));
         mainPage.getChildren().addAll(heading, cardsDisplay);
@@ -119,8 +118,10 @@ public class TasksPane extends StackPane{
         ArrayList<Task> taskList = taskTable.getAllTasks(SessionManager.getCurrentUser());
         for (Task task : taskList) {
 
-            task.createCard();
-            cardsDisplay.getChildren().add(task);
+            if (task.getStatus().equals("INCOMPLETE")) {
+                task.createCard();
+                cardsDisplay.getChildren().add(task);
+            }
         }
 
         cardsDisplay.getChildren().add(addCards);

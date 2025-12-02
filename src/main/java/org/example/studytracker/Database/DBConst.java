@@ -8,6 +8,9 @@ public class DBConst {
     public static final String USER_COLUMN_USERNAME = "username";
     public static final String USER_COLUMN_EMAIL = "email";
     public static final String USER_COLUMN_PASSWORD = "password";
+    public static final String USER_COLUMN_THEME = "theme";
+    public static final String USER_COLUMN_SOUND = "sound";
+
 
     public static final String CREATE_TABLE_USER =
             "CREATE TABLE " + TABLE_USER + " (" +
@@ -15,6 +18,8 @@ public class DBConst {
                     USER_COLUMN_USERNAME + " varchar(50) UNIQUE," +
                     USER_COLUMN_EMAIL + " varchar(100) UNIQUE," +
                     USER_COLUMN_PASSWORD + " varchar(255)," +
+//                    USER_COLUMN_THEME + " varchar(255)," +
+//                    USER_COLUMN_SOUND + " varchar(255)," +
                     "PRIMARY KEY (" + USER_COLUMN_ID + ")" +
                     ");";
 

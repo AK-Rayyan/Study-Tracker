@@ -6,12 +6,17 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import org.example.studytracker.POJO.Task;
+import org.example.studytracker.Panes.HomePane;
+import org.example.studytracker.Tables.TaskTable;
 
 import java.util.List;
 
 public class AssignmentChecklistOverlay extends VBox {
 
-    public AssignmentChecklistOverlay(String titleText, List<String> tasks) {
+    public AssignmentChecklistOverlay(String titleText, List<Task> tasks) {
+
+        TaskTable taskTable = new TaskTable();
 
         // Card
         this.setStyle(
@@ -31,10 +36,24 @@ public class AssignmentChecklistOverlay extends VBox {
         title.setStyle("-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white;");
         this.getChildren().add(title);
 
+
         // ADD TASKS
-        for (String task : tasks) {
-            CheckBox cb = new CheckBox(task);
+        for (Task task : tasks) {
+            CheckBox cb = new CheckBox(task.getTaskName());
             cb.setTextFill(Color.LIGHTGRAY);
+
+            cb.setOnAction(e -> {
+
+                task.setStatus("COMPLETE");
+                taskTable.updateTask(task);
+                tasks.remove(task);
+                this.getChildren().remove(cb);
+
+                GradingOverlay gradingOverlay = HomePane.gradingOverlay;
+                HomePane.gradingOverlay.toFront();
+                gradingOverlay.showForTask(task);
+            });
+
             this.getChildren().add(cb);
         }
     }

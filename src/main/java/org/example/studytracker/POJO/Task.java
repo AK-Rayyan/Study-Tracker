@@ -23,11 +23,11 @@ public class Task extends VBox {
     private int priorityId;
     private String status = "INCOMPLETE";
     private int weight;
-    private String evaluation = "UNGRADED";
+    private Integer evaluation = null;
     public Button delete = new Button("x");
 
 
-    public Task(int taskID, int userID, int categoryID, int courseID, String taskName, LocalDate dueDate, int priorityId, String status, int weight, String evaluation) {
+    public Task(int taskID, int userID, int categoryID, int courseID, String taskName, LocalDate dueDate, int priorityId, String status, int weight, Integer evaluation) {
         this.taskID = taskID;
         this.userID = userID;
         this.categoryID = categoryID;
@@ -162,10 +162,10 @@ public class Task extends VBox {
         this.weight = weight;
     }
 
-    public String getEvaluation() {
+    public Integer getEvaluation() {
         return evaluation;
     }
-    public void setEvaluation(String evaluation) {
+    public void setEvaluation(Integer evaluation) {
         this.evaluation = evaluation;
     }
 }
