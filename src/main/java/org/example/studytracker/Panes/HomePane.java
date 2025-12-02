@@ -31,7 +31,7 @@ public class HomePane extends BorderPane {
     private static AssignmentChecklistOverlay ungradedCard;
 
     public static GradingOverlay gradingOverlay = new GradingOverlay();
-    private static StackPane calendarOverlay = new StackPane();
+    private static StackPane collapsibleCalendar;
 
     private static StackPane layeredCenter;
 
@@ -80,7 +80,7 @@ public class HomePane extends BorderPane {
         expandedCalendarContainer.setPadding(new Insets(20));
 
         // Container holds EITHER icon OR expanded calendar
-        StackPane collapsibleCalendar = new StackPane(calendarIcon);
+        collapsibleCalendar = new StackPane(calendarIcon);
         collapsibleCalendar.setAlignment(Pos.BOTTOM_RIGHT);
         collapsibleCalendar.setPickOnBounds(false);
 
@@ -100,7 +100,7 @@ public class HomePane extends BorderPane {
 
 
         // Center = dashboard + assignment cards
-        StackPane layeredCenter = new StackPane(contentGrid);
+        layeredCenter = new StackPane(contentGrid);
         this.setCenter(layeredCenter);
 
 
@@ -154,7 +154,7 @@ public class HomePane extends BorderPane {
         ungradedCard.setTranslateY(80);
 
         layeredCenter.getChildren().clear();
-        layeredCenter.getChildren().addAll(pastCard, todayCard, upcomingCard, ungradedCard, calendarOverlay, gradingOverlay);
+        layeredCenter.getChildren().addAll(pastCard, todayCard, upcomingCard, ungradedCard, collapsibleCalendar, gradingOverlay);
 
     }
 }
