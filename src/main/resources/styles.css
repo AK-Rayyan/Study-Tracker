@@ -1,0 +1,45 @@
+
+.nav-bar-container {
+    -fx-background-color: rgba(32, 34, 37, 0.0);
+    -fx-padding: 10 0 10 0;
+    -fx-alignment: top-center;
+
+    -fx-transition: -fx-opacity 0.3s ease, -fx-background-color 0.3s ease;
+    -fx-opacity: 0.2;
+}
+
+
+.nav-bar-container:hover {
+    -fx-background-color: #202225;
+    -fx-opacity: 1.0;
+}
+
+.nav-bar-item {
+    -fx-text-fill: #99AAB5;
+    -fx-font-family: "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-padding: 8 10 8 10;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 4px;
+    -fx-border-style: solid;
+    -fx-max-width: infinity;
+    -fx-min-width: 0;
+
+    -fx-transition: -fx-text-fill 0.15s ease, -fx-background-color 0.15s ease, -fx-border-color 0.15s ease;
+}
+
+.nav-bar-item:hover {
+    -fx-text-fill: white;
+    -fx-border-color: #BBBBBB;
+    -fx-background-color: #36393f;
+}
+
+.nav-bar-logo {
+    -fx-background-radius: 50%;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 5, 0, 0, 2);
+    -fx-padding: 5px;
+}

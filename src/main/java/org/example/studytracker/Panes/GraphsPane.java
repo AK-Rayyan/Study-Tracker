@@ -50,10 +50,11 @@ public class GraphsPane extends BorderPane {
 
 
         setCenter(grid);
-        VBox navAndControlBox = new VBox(100);
-        navAndControlBox.getChildren().addAll(controlCenter, navBar);
+//        VBox navAndControlBox = new VBox(100);
+//        navAndControlBox.getChildren().addAll(controlCenter, navBar);
         navBar.setAlignment(Pos.CENTER_RIGHT);
-        setRight(navAndControlBox);
+        setLeft(navBar);
+        setRight(controlCenter);
 
         this.setOnKeyPressed(e -> {
             if(e.getCode() == KeyCode.ESCAPE) {

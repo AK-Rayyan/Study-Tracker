@@ -6,7 +6,7 @@ import org.example.studytracker.Scenes.TasksScene;
 public class SceneHelper {
 
     private static TasksScene tasksScene = new TasksScene();
-    private static HomeScene homeScene =new HomeScene();
+    private static HomeScene homeScene = new HomeScene();
 
     public static TasksScene getTasksScene() {
         return tasksScene;

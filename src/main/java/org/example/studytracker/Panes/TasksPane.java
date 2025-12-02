@@ -41,6 +41,7 @@ public class TasksPane extends StackPane{
         overlayWrapper.setVisible(false);
 
         heading.setFont(Font.font(28));
+        heading.setAlignment(Pos.CENTER);
 
 //        Task cardExample = new Task("Quiz", "MAD303", "Example Task", LocalDate.now(), 25);
 //        cardsDisplay.getChildren().add(cardExample);
@@ -62,7 +63,6 @@ public class TasksPane extends StackPane{
 
         topBar.setLeft(navBar);
         topBar.setRight(controlCenter);
-        topBar.setMaxHeight(40);
 
         displayAllTask();
 
@@ -70,6 +70,7 @@ public class TasksPane extends StackPane{
 
         VBox mainPage = new VBox(20);
         mainPage.setPadding(new Insets(60,30,30,90));
+        mainPage.setAlignment(Pos.CENTER);
         mainPage.getChildren().addAll(heading, cardsDisplay);
 
 //        BorderPane borderPane = new BorderPane();
@@ -89,7 +90,6 @@ public class TasksPane extends StackPane{
         });
 
         topBar.setPickOnBounds(false);
-
 
         this.getChildren().addAll(scroll, overlayWrapper, topBar);
 

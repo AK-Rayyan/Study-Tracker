@@ -11,10 +11,13 @@ import org.example.studytracker.Panes.SettingsPane;
 import org.example.studytracker.Panes.TasksPane;
 
 import java.io.IOException;
+import java.util.Scanner;
 
 public class HelloApplication extends Application {
 
     public static Stage mainStage;
+    public static Login login = new Login();
+
 //    public static User user;
 
     @Override
@@ -23,24 +26,14 @@ public class HelloApplication extends Application {
         mainStage = stage;
 
        try {
-
-           Login login = new Login();
-//           SettingsPane settingsPane = new SettingsPane();
-
            Database.getInstance();
-
-//           CategoryTable categoryTable = new CategoryTable();
-//           ArrayList<Category> catList = categoryTable.getAllCategories();
-//           for (Category cats : catList) {
-//               System.out.println(cats.getCatId() + " " + cats.getCatName());
-//               System.out.println("\n Next \n");
-//           }
 
            Scene scene = new Scene(login, 1024, 768);
 
            mainStage.setTitle("Lobby");
            mainStage.setFullScreen(false);
            mainStage.setScene(scene);
+           mainStage.getScene().getStylesheets().add("styles.css");
            mainStage.show();
 
        } catch (Exception e) {

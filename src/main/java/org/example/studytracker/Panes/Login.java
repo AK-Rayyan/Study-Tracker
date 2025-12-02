@@ -123,6 +123,7 @@ public class Login extends BorderPane {
             SessionManager.login(user);
 //            HelloApplication.user = user;
             HelloApplication.mainStage.setScene(SceneHelper.getHomeScene());
+            HelloApplication.mainStage.getScene().getStylesheets().add("styles.css");
         }
     } catch (Exception ex) {
         AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
