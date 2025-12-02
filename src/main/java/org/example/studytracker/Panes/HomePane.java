@@ -7,22 +7,17 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.example.studytracker.GradingOverlay;
-import org.example.studytracker.Helpers.ControlCenter;
 import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.NavBar;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.geometry.Insets;
 import org.example.studytracker.AssignmentChecklistOverlay;
 import org.example.studytracker.POJO.Task;
 import org.example.studytracker.Tables.TaskTable;
-
-
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
+
 
 public class HomePane extends BorderPane {
 
@@ -125,16 +120,16 @@ public class HomePane extends BorderPane {
         ungradedCard = new AssignmentChecklistOverlay("Ungraded", ungraded);
 
         // Positions
-        pastCard.setTranslateX(-210);     // LEFT TOP
+        pastCard.setTranslateX(-160);     // LEFT TOP
         pastCard.setTranslateY(-180);
 
-        todayCard.setTranslateX(-210);    // LEFT BOTTOM
+        todayCard.setTranslateX(-160);    // LEFT BOTTOM
         todayCard.setTranslateY(80);
 
-        upcomingCard.setTranslateX(250);  // ABOVE CALENDAR
+        upcomingCard.setTranslateX(200);  // ABOVE CALENDAR
         upcomingCard.setTranslateY(-180);
 
-        ungradedCard.setTranslateX(250);
+        ungradedCard.setTranslateX(200);
         ungradedCard.setTranslateY(80);
 
         layeredCenter.getChildren().clear();

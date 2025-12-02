@@ -46,7 +46,7 @@ public class TasksPane extends StackPane{
 //        cardsDisplay.getChildren().add(cardExample);
 
         addCards.setPadding(new Insets(20));
-        addCards.setPrefSize(200, 150);
+        addCards.setPrefSize(250, 145);
         addCards.setStyle("-fx-background-color: lightgray; -fx-background-radius: 15;"
                 + "-fx-border-radius: 15; -fx-border-color: gray;");
 
