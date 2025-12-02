@@ -7,6 +7,6 @@ import org.example.studytracker.Panes.TasksPane;
 
 public class TasksScene extends Scene {
     public TasksScene() {
-        super(new TasksPane(), 2560, 1440);
+        super(new TasksPane(), 1024,768);
     }
 }

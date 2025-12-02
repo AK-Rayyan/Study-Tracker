@@ -6,21 +6,36 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import org.example.studytracker.Helpers.ControlCenter;
+import org.example.studytracker.GradingOverlay;
+import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.NavBar;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.geometry.Insets;
 import org.example.studytracker.AssignmentChecklistOverlay;
+import org.example.studytracker.POJO.Task;
+import org.example.studytracker.Tables.TaskTable;
+import java.time.LocalDate;
+import java.util.ArrayList;
 
-
-import java.util.List;
 
 public class HomePane extends BorderPane {
 
+
+    private static AssignmentChecklistOverlay pastCard;
+    private static AssignmentChecklistOverlay todayCard;
+    private static AssignmentChecklistOverlay upcomingCard;
+    private static AssignmentChecklistOverlay ungradedCard;
+
+    public static GradingOverlay gradingOverlay = new GradingOverlay();
+    private static StackPane calendarOverlay = new StackPane();
+
+    private static StackPane layeredCenter;
+
+
     public HomePane() {
+
+        gradingOverlay.setVisible(false);
 
         GridPane contentGrid = new GridPane();
         contentGrid.setPadding(new Insets(20));
@@ -52,37 +67,67 @@ public class HomePane extends BorderPane {
         calendarContainer.setPrefSize(430, 430);
         calendarContainer.setMaxSize(430, 430);
 
-        StackPane calendarOverlay = new StackPane(calendarContainer);
+        calendarOverlay = new StackPane(calendarContainer);
+        calendarOverlay.setVisible(false);
         StackPane.setAlignment(calendarContainer, Pos.BOTTOM_RIGHT);
         calendarOverlay.setPickOnBounds(false);
 
         // Center = dashboard + calendar
-        StackPane layeredCenter = new StackPane(contentGrid);
+        layeredCenter = new StackPane(contentGrid);
         this.setCenter(layeredCenter);
 
 
-        // Sample Data
-        List<String> past = List.of("Math HW", "JavaFX Project");
-        List<String> today = List.of("Study for Test", "Lab Assignment");
-        List<String> upcoming = List.of("Final Exam", "Presentation");
+        refreshList();
+    }
 
-        AssignmentChecklistOverlay pastCard = new AssignmentChecklistOverlay("Past Due", past);
-        AssignmentChecklistOverlay todayCard = new AssignmentChecklistOverlay("Today", today);
-        AssignmentChecklistOverlay upcomingCard = new AssignmentChecklistOverlay("Upcoming", upcoming);
+    public static void refreshList() {
+
+        // Data Lists
+        TaskTable taskTable = new TaskTable();
+        ArrayList<Task> taskList = taskTable.getAllTasks(SessionManager.getCurrentUser());
+
+        ArrayList<Task> past = new ArrayList<>();
+        ArrayList<Task> today = new ArrayList<>();
+        ArrayList<Task> upcoming = new ArrayList<>();
+        ArrayList<Task> ungraded = new ArrayList<>();
+
+        for (Task task : taskList) {
+
+            if(!(task.getStatus().equals("COMPLETE"))) {
+
+                if (task.getDueDate().isBefore(LocalDate.now())) {
+                    past.add(task);
+                } else if (task.getDueDate().isEqual(LocalDate.now())) {
+                    today.add(task);
+                } else {
+                    upcoming.add(task);
+                }
+
+            } else if (task.getStatus().equals("COMPLETE") && task.getEvaluation() == null) {
+                ungraded.add(task);
+            }
+        }
+
+        pastCard = new AssignmentChecklistOverlay("Past Due", past);
+        todayCard = new AssignmentChecklistOverlay("Today", today);
+        upcomingCard = new AssignmentChecklistOverlay("Upcoming", upcoming);
+        ungradedCard = new AssignmentChecklistOverlay("Ungraded", ungraded);
 
         // Positions
-        pastCard.setTranslateX(-210);     // LEFT TOP
+        pastCard.setTranslateX(-160);     // LEFT TOP
         pastCard.setTranslateY(-180);
 
-        todayCard.setTranslateX(-210);    // LEFT BOTTOM
+        todayCard.setTranslateX(-160);    // LEFT BOTTOM
         todayCard.setTranslateY(80);
 
-        upcomingCard.setTranslateX(250);  // ABOVE CALENDAR
+        upcomingCard.setTranslateX(200);  // ABOVE CALENDAR
         upcomingCard.setTranslateY(-180);
 
-        layeredCenter.getChildren().addAll(pastCard, todayCard, upcomingCard);
+        ungradedCard.setTranslateX(200);
+        ungradedCard.setTranslateY(80);
 
-        // Calendar over the Assignment overlay
-        layeredCenter.getChildren().add(calendarOverlay);
+        layeredCenter.getChildren().clear();
+        layeredCenter.getChildren().addAll(pastCard, todayCard, upcomingCard, ungradedCard, calendarOverlay, gradingOverlay);
+
     }
 }

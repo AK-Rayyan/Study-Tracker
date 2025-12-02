@@ -9,6 +9,8 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import org.example.studytracker.Helpers.SceneHelper;
+import org.example.studytracker.Panes.HomePane;
+import org.example.studytracker.Panes.TasksPane;
 import org.example.studytracker.Scenes.GraphsScene;
 import org.example.studytracker.Scenes.HomeScene;
 
@@ -37,13 +39,15 @@ public class NavBar extends VBox {
 
         assignments.setOnMouseClicked(e -> {
             HelloApplication.mainStage.setScene(SceneHelper.getTasksScene());
+            TasksPane.displayAllTask();
         });
 
         Text home = new Text("Home");
         home.setFont(Font.font("Arial", FontWeight.BOLD, 15));
 
         home.setOnMouseClicked(e -> {
-            HelloApplication.mainStage.setScene(new HomeScene());
+            HomePane.refreshList();
+            HelloApplication.mainStage.setScene(SceneHelper.getHomeScene());
         });
 
 

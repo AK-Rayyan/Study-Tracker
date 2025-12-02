@@ -4,6 +4,8 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 
@@ -11,6 +13,8 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 
 public class CalendarWidget extends VBox {
+
+    private ImageView close = new ImageView(new Image("close.png"));
 
     public CalendarWidget() {
         setPadding(new Insets(15));

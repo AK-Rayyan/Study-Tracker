@@ -28,4 +28,5 @@ public interface InstructorDAO {
      */
     Instructor getInstructor(String name);
 
+    Instructor getInstructor(int id);
 }

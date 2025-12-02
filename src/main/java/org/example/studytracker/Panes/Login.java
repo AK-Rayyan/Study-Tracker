@@ -12,6 +12,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.*;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
+import org.example.studytracker.Helpers.SceneHelper;
 import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.Scenes.GraphsScene;
@@ -120,9 +121,8 @@ public class Login extends BorderPane {
             System.out.println("Successfully Logged In");
             //track logged in user
             SessionManager.login(user);
-            HelloApplication.user = user;
-
-            HelloApplication.mainStage.setScene(new HomeScene());
+//            HelloApplication.user = user;
+            HelloApplication.mainStage.setScene(SceneHelper.getHomeScene());
         }
     } catch (Exception ex) {
         AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
