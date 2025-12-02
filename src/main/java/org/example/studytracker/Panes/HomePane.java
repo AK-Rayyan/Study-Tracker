@@ -7,6 +7,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.example.studytracker.GradingOverlay;
+import org.example.studytracker.Helpers.ControlCenter;
 import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.NavBar;
 import javafx.scene.layout.GridPane;
@@ -53,7 +54,6 @@ public class HomePane extends BorderPane {
         ControlCenter controlCenter = new ControlCenter();
         this.setRight(controlCenter);
         controlCenter.setAlignment(Pos.TOP_RIGHT);
-
 
 
         // Calendar (bigger size)
