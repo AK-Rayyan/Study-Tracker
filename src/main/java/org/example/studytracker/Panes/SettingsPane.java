@@ -19,7 +19,7 @@ public class SettingsPane extends BorderPane {
     public SettingsPane() {
 
 
-        VBox sidebar = new VBox(10);
+        VBox sidebar = new VBox(50);
         sidebar.setPadding(new Insets(20));
         sidebar.setPrefWidth(150);
         sidebar.setStyle("-fx-background-color: grey;");
@@ -46,8 +46,8 @@ public class SettingsPane extends BorderPane {
                 btnUserInfo,
                 btnLogout
         );
-        sidebar.setAlignment(Pos.CENTER);
-        sidebar.setSpacing(100);
+//        controlCenter.setPadding(new Insets(0,0,275,0));
+        sidebar.setAlignment(Pos.TOP_CENTER);
 
         VBox content = new VBox(20);
         content.setPadding(new Insets(20));
