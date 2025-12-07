@@ -26,7 +26,7 @@ public class CategoryTable implements CategoryDAO {
             db.getConnection().createStatement().execute(query);
             System.out.println("Category Created");
         } catch (SQLException e) {
-            AlertHelper.showWarning("DUPLICATE Category","Category already exists...");
+            System.out.println("Category Exists");
         }
     }
 

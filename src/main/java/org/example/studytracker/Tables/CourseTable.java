@@ -26,7 +26,7 @@ public class CourseTable implements CourseDAO {
             db.getConnection().createStatement().execute(query);
             System.out.println("Course Created");
         } catch (SQLException e) {
-            AlertHelper.showWarning("ERROR","Could not add course! try again.");
+            System.out.println("Course Exists");
         }
 
     }

@@ -24,7 +24,7 @@ public class InstructorTable implements InstructorDAO {
             db.getConnection().createStatement().execute(query);
             System.out.println("Instructor Created");
         } catch (SQLException e) {
-            AlertHelper.showWarning("ERROR","Could not add instructor! try again.");
+            System.out.println("Instructor Exists");
         }
     }
 

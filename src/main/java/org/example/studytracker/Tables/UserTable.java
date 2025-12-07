@@ -6,6 +6,7 @@ import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
 import org.example.studytracker.Helpers.SceneHelper;
 import org.example.studytracker.POJO.User;
+import org.example.studytracker.Panes.HomePane;
 import org.example.studytracker.Scenes.HomeScene;
 
 import java.sql.ResultSet;
@@ -85,6 +86,7 @@ public class UserTable implements UserDAO {
 
         if (success) {
             HelloApplication.mainStage.setScene(SceneHelper.getHomeScene());
+            HomePane.refreshList();
             HelloApplication.mainStage.getScene().getStylesheets().add("styles.css");
         }
     }
