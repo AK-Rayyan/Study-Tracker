@@ -57,7 +57,6 @@ public class TasksPane extends StackPane{
     public TasksPane() {
 
         BorderPane topBar = new BorderPane();
-        topBar.setPadding(new Insets(10));
         ControlCenter controlCenter = new ControlCenter();
         NavBar navBar = new NavBar();
 

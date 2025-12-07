@@ -18,6 +18,7 @@ public class SettingsPane extends BorderPane {
 
     public SettingsPane() {
 
+
         VBox sidebar = new VBox(10);
         sidebar.setPadding(new Insets(20));
         sidebar.setPrefWidth(150);
@@ -42,10 +43,7 @@ public class SettingsPane extends BorderPane {
 
         sidebar.getChildren().addAll(
                 controlCenter,
-                btnSounds,
                 btnUserInfo,
-                btnThemes,
-                btnPreferences,
                 btnLogout
         );
         sidebar.setAlignment(Pos.CENTER);
@@ -72,6 +70,8 @@ public class SettingsPane extends BorderPane {
         NavBar navBar = new NavBar();
         this.setLeft(navBar);
         navBar.setAlignment(Pos.TOP_LEFT);
+
+        this.getStylesheets().add("styles.css");
     }
 
     private void setContent(VBox content, Node node) {

@@ -1,7 +1,11 @@
 package org.example.studytracker.Database;
 
+import javafx.scene.control.TextInputDialog;
+
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -33,15 +37,24 @@ public class Database {
 
     static {
         try {
-            Scanner read = new Scanner(file);
+            if (!file.exists()) {
+                createDatabaseFile();
+            }
 
+            Scanner read = new Scanner(file);
             while (read.hasNextLine()) {
                 dbArray.add(read.nextLine());
             }
-
             read.close();
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException("Database credentials file not found", e);
+
+            if (dbArray.size() < 3) {
+                file.delete();
+                createDatabaseFile();
+                throw new RuntimeException("Database.txt is missing required fields.");
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to initialize database credentials", e);
         }
     }
 
@@ -156,4 +169,34 @@ public class Database {
             }
         }
     }
+
+    //prompt user if Database.txt does not exist
+    private static String prompt(String message) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Database Setup");
+        dialog.setHeaderText(null);
+        dialog.setContentText(message);
+
+        return dialog.showAndWait().orElseThrow(
+                () -> new RuntimeException("User cancelled database setup")
+        );
+    }
+
+    //method to create database textfile
+    private static void createDatabaseFile() throws IOException {
+        System.out.println("Database.txt not found — creating a new one.");
+
+        String dbName = prompt("Enter Database Name:");
+        String dbUser = prompt("Enter Database Username:");
+        String dbPass = prompt("Enter Database Password:");
+
+        try (PrintWriter writer = new PrintWriter(file)) {
+            writer.println(dbName);
+            writer.println(dbUser);
+            writer.println(dbPass);
+        }
+
+        System.out.println("Database.txt created successfully.");
+    }
+
 }
