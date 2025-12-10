@@ -16,14 +16,15 @@ import org.example.studytracker.Scenes.TasksScene;
 
 public class ControlCenter extends StackPane {
 
+    Text username = new Text("");
+
     public ControlCenter() {
 
 
         Button logOut = new Button("Log out");
         ImageView settings = new ImageView(new Image("settings.jpg"));
         ImageView userImage = new ImageView(new Image("user.png"));
-        Text username = new Text("Welcome, " + SessionManager.getCurrentUser().getUsername() + "!") {
-        };
+        username.setText("Welcome, " + SessionManager.getCurrentUser().getUsername() + "!");
 
         userImage.setFitWidth(112);
         userImage.setPreserveRatio(true);
@@ -57,4 +58,8 @@ public class ControlCenter extends StackPane {
 
 
     }
+    public void refreshUsername() {
+        username.setText("Welcome, " + SessionManager.getCurrentUser().getUsername() + "!");
+    }
+
 }

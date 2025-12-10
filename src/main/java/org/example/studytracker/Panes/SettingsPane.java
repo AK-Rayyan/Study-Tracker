@@ -57,7 +57,7 @@ public class SettingsPane extends BorderPane {
         content.getChildren().add(placeholder);
 
         // Button actions
-        btnUserInfo.setOnAction(e -> setContent(content, new UserInfoSettings()));
+        btnUserInfo.setOnAction(e -> setContent(content, new UserInfoSettings(controlCenter)));
         btnLogout.setOnMouseClicked(e -> SessionManager.logout());
 
         // Add sidebar + content

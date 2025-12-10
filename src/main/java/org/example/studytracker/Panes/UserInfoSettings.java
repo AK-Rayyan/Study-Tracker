@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 
 import javafx.scene.layout.*;
 import org.example.studytracker.Helpers.AlertHelper;
+import org.example.studytracker.Helpers.ControlCenter;
 import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.Tables.UserTable;
@@ -17,11 +18,13 @@ public class UserInfoSettings extends BorderPane {
     private TextField usernameField, emailField;
     private PasswordField passwordField, confirmPasswordField;
     private Button saveBtn;
+    private final ControlCenter controlCenter;
 
     // Layouts for dynamic fields
     private VBox fieldContainer;
 
-    public UserInfoSettings() {
+    public UserInfoSettings(ControlCenter controlCenter) {
+        this.controlCenter = controlCenter;
         createUI();
     }
 
@@ -110,6 +113,7 @@ public class UserInfoSettings extends BorderPane {
         }
 
         currentUser.setUsername(newUsername);
+
         saveUser(currentUser);
     }
 
@@ -159,9 +163,15 @@ public class UserInfoSettings extends BorderPane {
 
     private void saveUser(User user) {
         UserTable userTable = new UserTable();
+
+        if (controlCenter != null) {
+            controlCenter.refreshUsername();
+        }
+
         userTable.updateUser(user);
         SessionManager.login(user); // refresh session
         AlertHelper.showInfo("Success", "User information updated!");
         fieldContainer.getChildren().clear();
+
     }
 }
