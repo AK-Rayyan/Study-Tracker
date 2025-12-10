@@ -11,6 +11,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
+import org.example.studytracker.Helpers.SceneHelper;
 import org.example.studytracker.Panes.HomePane;
 import org.example.studytracker.Panes.TasksPane;
 import org.example.studytracker.Scenes.GraphsScene;
@@ -53,7 +54,7 @@ public class NavBar extends VBox {
         Label tasks = new Label("Tasks");
         tasks.setFont(javafx.scene.text.Font.font("Arial", javafx.scene.text.FontWeight.BOLD, 15));
         tasks.setOnMouseClicked(e -> {
-            HelloApplication.mainStage.setScene(new TasksScene());
+            HelloApplication.mainStage.setScene(SceneHelper.getTasksScene());
             HelloApplication.mainStage.getScene().getStylesheets().add("styles.css");
             TasksPane.displayAllTask();
         });
