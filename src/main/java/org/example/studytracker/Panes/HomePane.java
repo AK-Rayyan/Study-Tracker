@@ -34,6 +34,8 @@ public class HomePane extends BorderPane {
     private static StackPane collapsibleCalendar;
 
     private static StackPane layeredCenter;
+    static CalendarWidget calendar = new CalendarWidget();
+
 
 
     public HomePane() {
@@ -59,7 +61,6 @@ public class HomePane extends BorderPane {
 
 
         // Calendar widget
-        CalendarWidget calendar = new CalendarWidget();
         calendar.setPrefSize(400, 400);
         calendar.setMaxSize(400, 400);
 
@@ -86,6 +87,7 @@ public class HomePane extends BorderPane {
 
         // Expand Calendar
         calendarIcon.setOnMouseClicked(e -> {
+            calendar.refresh();
             collapsibleCalendar.getChildren().clear();
             collapsibleCalendar.getChildren().add(expandedCalendarContainer);
             backButton.setVisible(true);  // show back button only when expanded
@@ -124,10 +126,14 @@ public class HomePane extends BorderPane {
 
                 if (task.getDueDate().isBefore(LocalDate.now())) {
                     past.add(task);
+                    calendar.refresh();
+
                 } else if (task.getDueDate().isEqual(LocalDate.now())) {
                     today.add(task);
+                    calendar.refresh();
                 } else {
                     upcoming.add(task);
+                    calendar.refresh();
                 }
 
             } else if (task.getStatus().equals("COMPLETE") && task.getEvaluation() == null) {

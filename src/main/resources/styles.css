@@ -43,3 +43,24 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 5, 0, 0, 2);
     -fx-padding: 5px;
 }
+
+.nav-item {
+    -fx-text-fill: white;
+    -fx-padding: 8 20 8 20;
+    -fx-background-radius: 6;
+    -fx-font-size: 15px;
+}
+
+.nav-item:hover {
+    -fx-background-color: #e0e0e0;
+    -fx-text-fill: black;
+    -fx-cursor: hand;
+}
+
+.burger {
+    -fx-background-color: default;
+}
+
+.burgerExpanded {
+    -fx-background-color: white;
+}

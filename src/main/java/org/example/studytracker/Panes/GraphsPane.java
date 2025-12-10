@@ -122,7 +122,7 @@ public class GraphsPane extends BorderPane {
         return chart;
     }
 
-//bar charts
+    //bar charts
     private BarChart<String, Number> createTasksPerCourseChart(ArrayList<Task> tasks) {
         CategoryAxis xAxis = new CategoryAxis();
         NumberAxis yAxis = new NumberAxis();

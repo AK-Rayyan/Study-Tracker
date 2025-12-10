@@ -34,7 +34,7 @@ public class CalendarWidget extends VBox {
 
         LocalDate today = LocalDate.now();
         YearMonth yearMonth = YearMonth.from(today);
-        Label monthLabel = new Label(yearMonth.getMonth() + " " + yearMonth.getYear());
+        monthLabel.setText(yearMonth.getMonth() + " " + yearMonth.getYear());
 
         // Load tasks
         TaskTable taskTable = new TaskTable();

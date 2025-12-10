@@ -104,30 +104,30 @@ public class Login extends BorderPane {
 
     }
     public void login(){
-    UserTable userInfo = new UserTable();
+        UserTable userInfo = new UserTable();
 
-            try {
-        User user = userInfo.getUser(usernameField.getText());
+        try {
+            User user = userInfo.getUser(usernameField.getText());
 
-        if (usernameField.getText().isEmpty() || passwordField.getText().isEmpty()) {
-            AlertHelper.showWarning("MISSING FIELD(S)", "Please ensure all fields are filled before submitting...");
-        }
+            if (usernameField.getText().isEmpty() || passwordField.getText().isEmpty()) {
+                AlertHelper.showWarning("MISSING FIELD(S)", "Please ensure all fields are filled before submitting...");
+            }
 
-        else if (!(user.getPassword().equals(passwordField.getText()))) {
+            else if (!(user.getPassword().equals(passwordField.getText()))) {
+                AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
+            }
+
+            else {
+                System.out.println("Successfully Logged In");
+                //track logged in user
+                SessionManager.login(user);
+//            HelloApplication.user = user;
+                HelloApplication.mainStage.setScene(new HomeScene());
+                HomePane.refreshList();
+                HelloApplication.mainStage.getScene().getStylesheets().add("styles.css");
+            }
+        } catch (Exception ex) {
             AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
         }
-
-        else {
-            System.out.println("Successfully Logged In");
-            //track logged in user
-            SessionManager.login(user);
-//            HelloApplication.user = user;
-            HelloApplication.mainStage.setScene(SceneHelper.getHomeScene());
-            HomePane.refreshList();
-            HelloApplication.mainStage.getScene().getStylesheets().add("styles.css");
-        }
-    } catch (Exception ex) {
-        AlertHelper.showWarning("INVALID USERNAME OR PASSWORD", "Please re-enter the information...");
     }
-}
 }
