@@ -34,6 +34,7 @@ public class TasksPane extends StackPane{
     public static final FlowPane cardsDisplay = new FlowPane(Orientation.HORIZONTAL,20, 20);
     public static final StackPane overlayWrapper = new StackPane();
     private static TaskEditOverlay taskOverlay = new TaskEditOverlay(overlayWrapper, SessionManager.getCurrentUser());
+    public static ControlCenter controlCenter = new ControlCenter();
 
 
     static {
@@ -57,7 +58,7 @@ public class TasksPane extends StackPane{
     public TasksPane() {
 
         BorderPane topBar = new BorderPane();
-        ControlCenter controlCenter = new ControlCenter();
+
         NavBar navBar = new NavBar();
 
         topBar.setLeft(navBar);

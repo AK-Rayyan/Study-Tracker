@@ -16,7 +16,7 @@ import org.example.studytracker.Scenes.TasksScene;
 
 public class ControlCenter extends StackPane {
 
-    Text username = new Text("");
+    private Text username = new Text("");
 
     public ControlCenter() {
 

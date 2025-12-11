@@ -135,7 +135,7 @@ public class SignUpPane extends BorderPane {
                     User user = new User(username.getText(), email.getText(), password.getText());
                     userInfo.addUser(user);
 
-                    SessionManager.login(user);
+
 
                     UserCategoryTable uct = new UserCategoryTable();
                     for (int i = 0; i <= 6; i++) {
