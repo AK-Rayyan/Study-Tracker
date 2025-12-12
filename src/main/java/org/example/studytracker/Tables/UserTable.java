@@ -4,7 +4,6 @@ import org.example.studytracker.DAOs.UserDAO;
 import org.example.studytracker.Database.Database;
 import org.example.studytracker.HelloApplication;
 import org.example.studytracker.Helpers.AlertHelper;
-import org.example.studytracker.Helpers.SceneHelper;
 import org.example.studytracker.Helpers.SessionManager;
 import org.example.studytracker.POJO.User;
 import org.example.studytracker.Panes.HomePane;
@@ -70,7 +69,7 @@ public class UserTable implements UserDAO {
 
     @Override
     public void addUser(User user) {
-        boolean success = true;
+        boolean success = false;
         String query = "INSERT INTO " + TABLE_USER +
                 "(" + USER_COLUMN_USERNAME + "," +
                 USER_COLUMN_EMAIL + "," +
@@ -79,6 +78,7 @@ public class UserTable implements UserDAO {
 
         try {
             db.getConnection().createStatement().execute(query);
+            success = true;
             System.out.println("User Created");
         } catch (SQLException e) {
             success = false;
@@ -98,7 +98,7 @@ public class UserTable implements UserDAO {
     public void deleteUser() {
     }
 
-    public void updateUser(User user) {
+    public boolean updateUser(User user) {
         String query = "UPDATE " + TABLE_USER + " SET " +
                 USER_COLUMN_USERNAME + " = '" + user.getUsername() + "', " +
                 USER_COLUMN_EMAIL + " = '" + user.getEmail() + "', " +
@@ -108,8 +108,10 @@ public class UserTable implements UserDAO {
         try {
             db.getConnection().createStatement().executeUpdate(query);
             System.out.println("User updated!");
+            return true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.out.println("User could not be updated!");
+            return false;
         }
 
     }

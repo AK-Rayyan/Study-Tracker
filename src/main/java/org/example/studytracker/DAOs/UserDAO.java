@@ -38,8 +38,9 @@ public interface UserDAO {
      * Updates an existing {@link User} in the data source.
      *
      * @param user the user containing updated fields; must not be {@code null}
+     * @return
      */
-    void updateUser(User user);
+    boolean updateUser(User user);
 
     /**
      * Deletes a {@link User} from the data source.

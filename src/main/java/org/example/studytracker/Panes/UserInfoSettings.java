@@ -168,10 +168,12 @@ public class UserInfoSettings extends BorderPane {
             controlCenter.refreshUsername();
         }
 
-        userTable.updateUser(user);
-        SessionManager.login(user); // refresh session
-        AlertHelper.showInfo("Success", "User information updated!");
-        fieldContainer.getChildren().clear();
-
+        if (userTable.updateUser(user)) {
+            SessionManager.login(user); // refresh session
+            AlertHelper.showInfo("SUCCESS", "User information updated!");
+            fieldContainer.getChildren().clear();
+        } else {
+            AlertHelper.showWarning("FAILURE", "User information could not be updated! user already exists.");
+        }
     }
 }
