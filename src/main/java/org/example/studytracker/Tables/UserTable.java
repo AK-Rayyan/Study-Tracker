@@ -68,7 +68,7 @@ public class UserTable implements UserDAO {
     }
 
     @Override
-    public void addUser(User user) {
+    public boolean addUser(User user) {
         boolean success = false;
         String query = "INSERT INTO " + TABLE_USER +
                 "(" + USER_COLUMN_USERNAME + "," +
@@ -81,7 +81,7 @@ public class UserTable implements UserDAO {
             success = true;
             System.out.println("User Created");
         } catch (SQLException e) {
-            success = false;
+            System.out.println("User COULD NOT BE SIGNED UP");
             AlertHelper.showWarning("DUPLICATE ACCOUNT", "Account already exists... Please sign in");
         }
 
@@ -91,7 +91,9 @@ public class UserTable implements UserDAO {
             HelloApplication.mainStage.setScene(new HomeScene());
             HomePane.refreshList();
             HelloApplication.mainStage.getScene().getStylesheets().add("styles.css");
-        }
+            return success;
+        }else
+            return success;
     }
 
     @Override

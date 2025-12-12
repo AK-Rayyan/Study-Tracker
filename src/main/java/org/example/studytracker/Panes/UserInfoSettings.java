@@ -136,11 +136,6 @@ public class UserInfoSettings extends BorderPane {
 
     private void handleSavePassword() {
         User currentUser = SessionManager.getCurrentUser();
-        if (currentUser == null) {
-            AlertHelper.showWarning("Error", "No user is logged in.");
-            return;
-        }
-
         String newPassword = passwordField.getText().trim();
         String confirmPassword = confirmPasswordField.getText().trim();
 
@@ -173,7 +168,7 @@ public class UserInfoSettings extends BorderPane {
             AlertHelper.showInfo("SUCCESS", "User information updated!");
             fieldContainer.getChildren().clear();
         } else {
-            AlertHelper.showWarning("FAILURE", "User information could not be updated! user already exists.");
+            AlertHelper.showWarning("FAILURE", "User information could not be updated.");
         }
     }
 }

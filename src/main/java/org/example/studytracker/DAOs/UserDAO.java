@@ -31,8 +31,9 @@ public interface UserDAO {
      * Inserts a new {@link User} into the data source.
      *
      * @param user the user to add; must not be {@code null}
+     * @return
      */
-    void addUser(User user);
+    boolean addUser(User user);
 
     /**
      * Updates an existing {@link User} in the data source.

@@ -133,16 +133,15 @@ public class SignUpPane extends BorderPane {
 //                        errorLabel.setText("Passwords don't match... -_-");
                 } else {
                     User user = new User(username.getText(), email.getText(), password.getText());
-                    userInfo.addUser(user);
 
 
-
-                    UserCategoryTable uct = new UserCategoryTable();
-                    for (int i = 0; i <= 6; i++) {
-                        uct.addUserCategory(new UserCategory(userInfo.getUser(username.getText()).getId(), (i+1)));
-                    }
-
+                if (userInfo.addUser(user)) {
+                        UserCategoryTable uct = new UserCategoryTable();
+                        for (int i = 0; i <= 6; i++) {
+                            uct.addUserCategory(new UserCategory(userInfo.getUser(username.getText()).getId(), (i + 1)));
+                        }
                     System.out.println("User Signed Up");
+                }
                 }
             }
 
